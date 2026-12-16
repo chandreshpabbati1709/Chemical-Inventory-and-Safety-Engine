@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Lab - Scan</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+  :root { --paper:#f7f6f3; --panel:#fff; --ink:#1c2428; --muted:#5f6c72; --line:#d9dedf; --brand:#9e1b20;
+          --general:#2c7a5b; --dangerous:#c27400; --hazardous:#b3261e; --focus:#1d5fd1; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+           padding:14px 24px; background:var(--brand); color:#fff; }
+  header h1 { margin:0; font-size:1.15rem; }
+  header .who { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:.9rem; }
+  h2 { margin:0 0 12px; font-size:1rem; }
+  h3 { margin:0 0 6px; font-size:.85rem; color:var(--muted); font-weight:600; }
+  select,input,button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  button { cursor:pointer; font-weight:600; }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  header button { background:transparent; color:#fff; border-color:rgba(255,255,255,.6); }
+  :is(select,input,button):focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; max-width:1100px; margin:24px auto; padding:0 24px; }
+  @media (max-width:760px){ main{ grid-template-columns:1fr; padding:0 16px; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:20px; }
+  .wide { grid-column:1/-1; }
+  #reader { width:100%; min-height:240px; background:#e9eced; border-radius:6px; overflow:hidden; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .row input { flex:1 1 150px; min-width:0; }
+  #result { border-left:10px solid var(--line); padding-left:16px; min-height:240px; }
+  #result[data-hazard="GENERAL"]{ border-left-color:var(--general); }
+  #result[data-hazard="DANGEROUS"]{ border-left-color:var(--dangerous); }
+  #result[data-hazard="HAZARDOUS"]{ border-left-color:var(--hazardous); }
+  .empty,.small { color:var(--muted); font-size:.9rem; }
+  .name { font-size:1.4rem; font-weight:650; margin:0; }
+  .code { color:var(--muted); margin:0 0 10px; }
+  .tag { display:inline-block; padding:2px 10px; border-radius:99px; font-size:.8rem; font-weight:650; color:#fff; }
+  .tag.GENERAL{background:var(--general)} .tag.DANGEROUS{background:var(--dangerous)} .tag.HAZARDOUS{background:var(--hazardous)}
+  .gauge { position:relative; height:14px; background:#e9eced; border-radius:7px; margin:14px 0 6px; }
+  .gauge>span { display:block; height:100%; border-radius:7px; background:var(--general); }
+  .gauge.low>span { background:var(--hazardous); }
+  .gauge::after { content:""; position:absolute; left:20%; top:-4px; bottom:-4px; width:2px; background:var(--ink); }
+  .msg { margin:12px 0 0; padding:10px 12px; border-radius:6px; font-weight:600; }
+  .ok{background:#e3f2ea;color:#17513a} .bad{background:#fbe4e2;color:#7d1913} .warn{background:#fdf0d9;color:#6d4300}
+  ol { margin:0 0 10px; padding-left:22px; } li { margin:4px 0; }
+  .pct { font-weight:650; color:var(--hazardous); font-variant-numeric:tabular-nums; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:760px){ .two{ grid-template-columns:1fr; } }
+  .req { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+  .req span { flex:1 1 200px; }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chemical laboratory: scan</h1>
+  <div class="who"><span id="who"></span><a href="/catalog" style="color:#fff">Catalog &amp; tools</a><a href="/" style="color:#fff">Portal</a><button id="logout">Sign out</button></div>
+</header>
+
+<main>
+  <section aria-labelledby="scan-h">
+    <h2 id="scan-h">Scan a container</h2>
+    <div id="reader"></div>
+    <div class="row"><button id="start" class="primary">Start camera</button><button id="stop" disabled>Stop camera</button></div>
+    <form id="manual" class="row">
+      <input id="code" placeholder="Or type a barcode, e.g. ACID001" aria-label="Barcode">
+      <button type="submit">Look up</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="res-h">
+    <h2 id="res-h">Chemical</h2>
+    <div id="result" aria-live="polite"><p class="empty">Scan a QR code or type a barcode.</p></div>
+  </section>
+
+  <section id="mgr" class="wide" hidden aria-labelledby="mgr-h">
+    <h2 id="mgr-h">Lab manager tools</h2>
+    <div class="row" style="margin:0 0 16px"><button id="undo">Undo last return</button><span id="undo-msg" class="small" aria-live="polite"></span></div>
+    <div class="two">
+      <div>
+        <h3>Low stock: most depleted first (min-heap)</h3><ol id="critical"></ol>
+        <h3>Alerts waiting: oldest first (queue)</h3><ol id="queue"></ol>
+        <button id="ack">Acknowledge oldest alert</button> <span id="ack-msg" class="small" aria-live="polite"></span>
+      </div>
+      <div>
+        <h3>Hazardous borrow requests awaiting approval</h3>
+        <div id="pending"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let me = null, scanner = null, lastCode = "", lastAt = 0, current = null;
+
+async function api(url, body) {
+  const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  try {
+    const res = await fetch(url, opts);
+    let data = {}; try { data = await res.json(); } catch (e) {}
+    if (res.status === 401) { location.href = "/"; }
+    return { ok: res.ok && data.ok !== false, data };
+  } catch (e) { return { ok: false, data: { error: "Cannot reach the server. Is the Flask app running?" } }; }
+}
+
+async function lookup(code, note, force) {
+  const now = Date.now();
+  if (!force && code === lastCode && now - lastAt < 3000) return;   // camera reads a code many times
+  lastCode = code; lastAt = now;
+  const r = await api("/api/chemical/" + encodeURIComponent(code.trim().toUpperCase()));
+  if (r.ok) render(r.data.chemical, note); else showMsg(r.data.error || "Lookup failed", "bad", true);
+}
+
+function showMsg(text, kind, replaceCard) {
+  if (replaceCard) { const el = $("#result"); delete el.dataset.hazard; el.innerHTML = ""; current = null; }
+  let m = $("#card-msg");
+  if (!m) { m = document.createElement("p"); m.id = "card-msg"; $("#result").appendChild(m); }
+  m.className = "msg " + kind; m.textContent = text;
+}
+
+function render(c, note) {
+  current = c;
+  const r = $("#result"); r.dataset.hazard = c.hazard;
+  let action = "";
+  if (c.holding) {
+    action = `<form id="ret" class="row"><input id="w" type="number" step="any" min="0" max="${c.current_weight}" required
+      aria-label="Weight left in the container (${esc(c.unit)})" placeholder="Weight left (${esc(c.unit)})">
+      <button class="primary" type="submit">Return</button></form>
+      <p class="small">You are holding this chemical. Weigh the container and enter what is left. Recorded now: ${c.current_weight} ${esc(c.unit)}.</p>`;
+  } else if (c.pending) {
+    action = `<p class="msg warn">Your request is waiting for the lab manager's approval.</p>`;
+  } else {
+    action = `<div class="row"><button id="borrow" class="primary">${c.needs_approval ? "Request approval to borrow" : "Borrow"}</button></div>`;
+  }
+  r.innerHTML = `
+    <p class="name">${esc(c.name)}</p>
+    <p class="code">${esc(c.barcode_id)} · ${esc(c.location || "no location")}</p>
+    <span class="tag ${esc(c.hazard)}">${esc(c.hazard)}</span>
+    <div class="gauge ${c.low ? "low" : ""}" role="img" aria-label="${c.percent}% full"><span style="width:${Math.min(c.percent,100)}%"></span></div>
+    <p class="small">${c.current_weight} of ${c.max_capacity} ${esc(c.unit)} (${c.percent}%). The line marks 20%.</p>
+    ${c.low ? `<p class="msg warn">Low stock: under 20% left.</p>` : ""}
+    ${(c.conflicts && c.conflicts.length && !c.holding) ? `<p class="msg warn">Safety warning: you are already holding ${c.conflicts.map((x) => esc(x.name) + " (" + esc(x.reason) + ")").join("; ")}. Do not use them together.</p>` : ""}
+    ${action}
+    <p id="card-msg" class="msg ${note ? "ok" : ""}" ${note ? "" : "hidden"}>${note ? esc(note) : ""}</p>`;
+  const b = $("#borrow"); if (b) b.addEventListener("click", doBorrow);
+  const f = $("#ret"); if (f) f.addEventListener("submit", (e) => { e.preventDefault(); doReturn(); });
+}
+
+async function doBorrow() {
+  const r = await api("/api/borrow", { barcode: current.barcode_id });
+  if (r.ok) await lookup(current.barcode_id, r.data.message, true);
+  else showMsg(r.data.error || "Could not borrow.", "bad");
+  loadManager();
+}
+
+async function doReturn() {
+  const r = await api("/api/return", { barcode: current.barcode_id, weight_after: parseFloat($("#w").value) });
+  if (r.ok) {
+    const d = r.data;
+    await lookup(current.barcode_id, `Returned. Used ${d.used} ${current.unit}.` + (d.alert_created ? " A low-stock alert was sent to the manager." : ""), true);
+  } else showMsg(r.data.error || "Could not return.", "bad");
+  loadManager();
+}
+
+async function loadManager() {
+  if (!me || me.role !== "MANAGER") return;
+  const [a, p] = await Promise.all([api("/api/alerts"), api("/api/pending")]);
+  if (a.ok) {
+    $("#critical").innerHTML = a.data.critical.length
+      ? a.data.critical.map((c) => `<li><span class="pct">${c.percent}%</span> ${esc(c.name)} <small>(${esc(c.barcode_id)}, ${esc(c.hazard)})</small></li>`).join("")
+      : `<li class="empty">Nothing is low.</li>`;
+    $("#queue").innerHTML = a.data.queue.length
+      ? a.data.queue.map((x) => `<li>${esc(x.name)} <small>(${esc(x.barcode_id)}, ${x.weight_percent}%)</small></li>`).join("")
+      : `<li class="empty">No alerts waiting.</li>`;
+  }
+  if (p.ok) {
+    $("#pending").innerHTML = p.data.pending.length ? p.data.pending.map((x) => `
+      <div class="req"><span>${esc(x.full_name)} (${esc(x.user_id)}) wants <b>${esc(x.name)}</b> <small>${esc(x.barcode_id)}</small></span>
+      <button data-id="${x.transaction_id}" data-d="APPROVE" class="primary">Approve</button>
+      <button data-id="${x.transaction_id}" data-d="DENY">Deny</button></div>`).join("")
+      : `<p class="empty">No requests waiting.</p>`;
+    document.querySelectorAll("#pending button").forEach((b) => b.addEventListener("click", async () => {
+      await api("/api/review/" + b.dataset.id, { decision: b.dataset.d }); loadManager();
+    }));
+  }
+}
+
+$("#undo").addEventListener("click", async () => {
+  const r = await api("/api/undo", {});
+  $("#undo-msg").textContent = r.ok ? `Undid transaction ${r.data.undone}; ${r.data.barcode_id} restored to ${r.data.restored_weight}.` : (r.data.error || "Could not undo.");
+  if (current) lookup(current.barcode_id, undefined, true);
+  loadManager();
+});
+$("#ack").addEventListener("click", async () => {
+  const r = await api("/api/alerts/next", {});
+  $("#ack-msg").textContent = r.ok ? `Acknowledged: ${r.data.alert.name}.` : (r.data.error || "Nothing to acknowledge.");
+  loadManager();
+});
+$("#logout").addEventListener("click", async () => { await api("/api/logout", {}); location.href = "/"; });
+
+$("#start").addEventListener("click", async () => {
+  if (!window.Html5Qrcode) return showMsg("Scanner library failed to load. Check your internet connection.", "bad", true);
+  scanner = new Html5Qrcode("reader");
+  try {
+    await scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 240, height: 240 } },
+      (text) => lookup(text), () => {});
+    $("#start").disabled = true; $("#stop").disabled = false;
+  } catch (e) { showMsg("Camera unavailable. Allow camera access, and use localhost or HTTPS.", "bad", true); }
+});
+$("#stop").addEventListener("click", async () => {
+  if (scanner) { await scanner.stop(); scanner.clear(); }
+  $("#start").disabled = false; $("#stop").disabled = true;
+});
+$("#manual").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#code").value.trim(); if (v) lookup(v, undefined, true); });
+
+(async function init() {
+  const r = await api("/api/me");
+  if (!r.ok) { location.href = "/"; return; }
+  me = r.data;
+  $("#who").textContent = `${me.full_name} (${me.role === "MANAGER" ? "Lab Manager" : "Lab Attendee"})`;
+  if (me.role === "MANAGER") { $("#mgr").hidden = false; loadManager(); }
+})();
+</script>
+</body>
+</html>

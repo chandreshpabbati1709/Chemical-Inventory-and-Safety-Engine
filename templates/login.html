@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemical Laboratory ERP | IIT Delhi – Abu Dhabi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F6F3] text-slate-800 antialiased selection:bg-[#9E1B20] selection:text-white">
+  <!-- ======================================================================= -->
+  <!-- 1. LOGIN SCREEN (SPLIT CRIMSON & WHITE CARD)                            -->
+  <!-- ======================================================================= -->
+  <div id="loginScreen" class="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+    <!-- Subtle Architectural Line-Art Watermark -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden select-none opacity-[0.045]">
+      <svg viewBox="0 0 1440 900" class="w-full h-full object-cover text-slate-900" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="210" cy="340" r="140" stroke="currentColor" stroke-width="2" />
+        <path d="M90 680 C90 540 330 540 330 680" stroke="currentColor" stroke-width="2.5" />
+        <polygon points="920,380 1420,160 1420,210 920,430" stroke="currentColor" stroke-width="2.5" />
+        <line x1="1020" y1="388" x2="1020" y2="860" stroke="currentColor" stroke-width="2" />
+        <line x1="1160" y1="326" x2="1160" y2="860" stroke="currentColor" stroke-width="2" />
+        <line x1="1300" y1="264" x2="1300" y2="860" stroke="currentColor" stroke-width="2" />
+        <rect x="960" y="470" width="380" height="320" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 w-full max-w-[940px] rounded-xl bg-white shadow-[0_14px_40px_-10px_rgba(15,23,42,0.12)] border border-slate-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Left Crimson Brand & Policy Panel -->
+      <div class="md:col-span-5 bg-[#9E1B20] text-white p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <!-- Institute Lockup -->
+          <div class="flex items-center gap-3 mb-7">
+            <div class="text-right leading-tight">
+              <p class="text-[11px] font-semibold tracking-wide text-white/95">
+                المعهد الهندي للتكنولوجيا دلهي
+              </p>
+              <p class="text-[10px] text-white/80 mb-1">أبوظبي</p>
+              <p class="text-[8.5px] font-bold tracking-wider uppercase text-white/95">
+                INDIAN INSTITUTE OF TECHNOLOGY DELHI
+              </p>
+              <p class="text-[8px] tracking-widest uppercase text-white/80">
+                ABU DHABI
+              </p>
+            </div>
+            <div class="h-12 w-12 shrink-0 rounded-full border-2 border-white/90 flex items-center justify-center">
+              <div class="h-9 w-9 rounded-full border border-dashed border-white/80 flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 2v7.31" />
+                  <path d="M14 9.3V1.99" />
+                  <path d="M8.5 2h7" />
+                  <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                  <path d="M5.52 16h12.96" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portal Badge -->
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="h-9 w-9 rounded-lg bg-white/10 border border-white/25 flex items-center justify-center">
+              <svg id="flaskBadgeSvg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2v7.31" />
+                <path d="M14 9.3V1.99" />
+                <path d="M8.5 2h7" />
+                <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                <path d="M5.52 16h12.96" />
+              </svg>
+              <svg id="shieldBadgeSvg" class="w-5 h-5 text-white hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <span id="modeBadgeText" class="inline-flex items-center px-3.5 py-1 rounded-full border border-white/35 bg-white/10 text-[11px] font-semibold tracking-wider uppercase">
+              LAB ATTENDEE SIGN-IN
+            </span>
+          </div>
+
+          <h2 class="text-xl font-bold tracking-tight text-white">
+            Chemical Laboratory Portal
+          </h2>
+          <p class="text-xs text-white/85 mt-1">
+            Indian Institute of Technology Delhi - Abu Dhabi
+          </p>
+        </div>
+
+        <!-- Policy Notice Box -->
+        <div class="mt-7 rounded-lg bg-black/15 border border-white/20 p-4 text-xs text-white/90 space-y-2.5">
+          <div class="flex items-center gap-2 font-semibold tracking-wider uppercase text-[11px] text-white">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>YOUR ACCOUNT, YOUR RECORD</span>
+          </div>
+          <ol class="space-y-2 text-[11.5px] leading-relaxed text-white/85 list-none">
+            <li>
+              <span class="font-semibold text-white mr-1">a.</span>
+              This portal is intended for enrolled students and authorized lab managers of the Institute only.
+            </li>
+            <li>
+              <span class="font-semibold text-white mr-1">b.</span>
+              Please safeguard your login credentials and sign out after each laboratory session.
+            </li>
+            <li>
+              <span class="font-semibold text-white mr-1">c.</span>
+              System activity and chemical usage logs are recorded for laboratory safety and audit compliance.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Right White Login Form Panel -->
+      <div class="md:col-span-7 bg-white p-7 sm:p-10 flex flex-col justify-center">
+        <div class="mb-6">
+          <h1 id="formHeading" class="text-2xl font-bold text-slate-900 tracking-tight">
+            Chemical Laboratory Login
+          </h1>
+          <p id="formSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+            Use your entry no., institute e-mail address, and password to sign in.
+          </p>
+        </div>
+
+        <form id="loginForm" class="space-y-4" novalidate>
+          <!-- Admin / Manager Name (Manager sign-in only) -->
+          <div id="adminNameContainer" class="hidden">
+            <label for="adminName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Full Name
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#9E1B20] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <input
+                id="adminName"
+                type="text"
+                autocomplete="off"
+                placeholder="Enter your full name"
+                class="w-full rounded-lg bg-[#EEF4FF] border border-slate-300 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Entry No. (Student sign-in only) -->
+          <div id="entryNoContainer">
+            <label for="entryNo" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Entry No.
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#9E1B20] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="14" x="3" y="5" rx="2" />
+                <path d="M7 15h4" />
+                <path d="M15 15h2" />
+                <path d="M7 11h10" />
+              </svg>
+              <input
+                id="entryNo"
+                type="text"
+                autocomplete="off"
+                placeholder="Enter Entry No."
+                class="w-full rounded-lg bg-[#EEF4FF] border border-slate-300 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Institute E-mail Address / Email ID -->
+          <div>
+            <label id="emailLabel" for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Institute e-mail address
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#9E1B20] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <input
+                id="email"
+                type="email"
+                autocomplete="off"
+                placeholder="Enter institute e-mail address"
+                class="w-full rounded-lg bg-[#EEF4FF] border border-slate-300 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Student Password -->
+          <div id="passwordContainer">
+            <label for="studentPassword" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#9E1B20] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input
+                id="studentPassword"
+                type="password"
+                autocomplete="off"
+                placeholder="Enter your password"
+                class="w-full rounded-lg bg-[#EEF4FF] border border-slate-300 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition"
+              />
+              <button
+                type="button"
+                id="toggleStudentPwdBtn"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Manager Access Code (Manager sign-in only) -->
+          <div id="managerCodeContainer" class="hidden">
+            <label for="accessCode" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Instructor / Lab Manager Access Code
+            </label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-[#9E1B20] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+                <path d="m21 2-9.6 9.6" />
+                <circle cx="7.5" cy="15.5" r="5.5" />
+              </svg>
+              <input
+                id="accessCode"
+                type="password"
+                autocomplete="off"
+                placeholder="Enter access code"
+                class="w-full rounded-lg bg-[#EEF4FF] border border-slate-300 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 pl-10 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition"
+              />
+              <button
+                type="button"
+                id="toggleAccessCodeBtn"
+                aria-label="Toggle access code visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me -->
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+              <input
+                id="rememberMe"
+                type="checkbox"
+                class="h-3.5 w-3.5 rounded border-slate-300 text-[#9E1B20] focus:ring-[#9E1B20]"
+              />
+              <span>Remember Me</span>
+            </label>
+          </div>
+
+          <!-- Error Box -->
+          <div id="loginErrorBox" class="hidden flex items-start gap-2 rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-[#9E1B20]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" x2="12" y1="8" y2="12" />
+              <line x1="12" x2="12.01" y1="16" y2="16" />
+            </svg>
+            <span id="loginErrorText"></span>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-lg bg-[#9E1B20] hover:bg-[#84161A] text-white font-semibold text-sm transition shadow-sm cursor-pointer"
+          >
+            Login
+          </button>
+        </form>
+
+        <!-- Toggle Student vs Instructor/Manager Mode -->
+        <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+          <button
+            type="button"
+            id="toggleModeBtn"
+            class="text-xs font-semibold text-[#9E1B20] hover:underline underline-offset-4 transition cursor-pointer"
+          >
+            If an instructor / lab manager, click here to login
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="relative z-10 mt-6 text-center text-[11px] text-slate-500">
+      © 2026, Indian Institute of Technology Delhi - Abu Dhabi
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. AUTHENTICATED WORKSPACE SCREEN (STUDENT & ADMIN / LAB MANAGER)       -->
+  <!-- ======================================================================= -->
+  <div id="workspaceScreen" class="hidden min-h-screen flex flex-col bg-[#F7F6F3]">
+    <!-- Top Crimson Institutional Header -->
+    <header class="bg-[#9E1B20] text-white shadow-sm sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="mobileMenuToggleBtn"
+            aria-label="Open navigation menu"
+            class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+          <div class="flex items-center gap-2.5">
+            <div class="h-8 w-8 rounded-full border border-white/80 flex items-center justify-center bg-white/10">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2v7.31" />
+                <path d="M14 9.3V1.99" />
+                <path d="M8.5 2h7" />
+                <path d="M14 9.3a6.5 6.5 0 1 1-4 0" />
+                <path d="M5.52 16h12.96" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold tracking-tight leading-none">
+                IIT Delhi – Abu Dhabi
+              </p>
+              <p class="text-[10px] text-white/80 mt-0.5">
+                Chemical Laboratory ERP
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span id="headerUserName" class="hidden sm:inline text-xs font-medium text-white/95"></span>
+          <span id="headerRoleBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 border border-white/25 text-white"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout Container -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Mobile Drawer Backdrop -->
+      <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
+
+      <!-- Left Navigation Sidebar -->
+      <aside
+        id="workspaceSidebar"
+        class="fixed inset-y-0 left-0 z-40 w-72 lg:static lg:w-auto lg:col-span-3 bg-white rounded-none lg:rounded-xl border-r lg:border border-slate-200 shadow-lg lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between overflow-y-auto"
+      >
+        <div class="p-4 space-y-1.5">
+          <div class="flex items-center justify-between lg:hidden pb-3 mb-2 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Navigation</span>
+            <button type="button" id="closeMobileDrawerBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <button type="button" data-nav="calendar" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-left transition cursor-pointer">
+            <span>Academic Calendar</span>
+          </button>
+
+          <button type="button" data-nav="experiments" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-left transition cursor-pointer">
+            <span>Experiments</span>
+          </button>
+
+          <button type="button" data-nav="current-experiment" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-left transition cursor-pointer">
+            <span>Current Experiment</span>
+          </button>
+
+          <button type="button" data-nav="chemicals" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-left transition cursor-pointer">
+            <span id="chemicalsNavLabel">Chemicals</span>
+          </button>
+
+          <button type="button" data-nav="reading-material" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-left transition cursor-pointer">
+            <span>Reading Material</span>
+          </button>
+
+          <button type="button" data-nav="instructors" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-left transition cursor-pointer">
+            <span>Instructor Details</span>
+          </button>
+        </div>
+
+        <!-- Bottom Sign Out & Reset Controls -->
+        <div class="p-4 border-t border-slate-200 bg-slate-50/70 space-y-2">
+          <div id="signedInUserMeta" class="px-1">
+            <p id="sidebarUserEmail" class="text-[11px] text-slate-500 truncate"></p>
+          </div>
+          <button
+            type="button"
+            id="resetAllDataBtn"
+            class="w-full py-2 px-3.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
+          >
+            Reset / Clear All Data
+          </button>
+          <button
+            type="button"
+            id="workspaceSignOutBtn"
+            class="w-full py-2.5 px-3.5 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" x2="9" y1="12" y2="12" />
+            </svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Sections -->
+      <main class="lg:col-span-9 space-y-6">
+        <!-- ================================================================= -->
+        <!-- 1. ACADEMIC CALENDAR SECTION                                      -->
+        <!-- ================================================================= -->
+        <section id="section-calendar" class="workspace-section space-y-6">
+          <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+                  Academic & Laboratory Calendar
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Scheduled laboratory sessions, safety briefings, and submission milestones.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="prevMonthBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+                  Prev
+                </button>
+                <span id="calendarMonthYearLabel" class="text-sm font-bold text-slate-900 min-w-[140px] text-center"></span>
+                <button type="button" id="nextMonthBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
+                  Next
+                </button>
+              </div>
+            </div>
+
+            <!-- Admin Add Calendar Event Form -->
+            <div id="adminCalendarAddBox" class="hidden rounded-lg bg-slate-50 border border-slate-200 p-4">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[#9E1B20] mb-3">
+                Schedule Laboratory Event
+              </h2>
+              <form id="adminAddEventForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label for="adminEventDate" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Date
+                  </label>
+                  <input
+                    id="adminEventDate"
+                    type="date"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 bg-white focus:border-[#9E1B20] outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="adminEventTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Session / Activity Info
+                  </label>
+                  <input
+                    id="adminEventTitle"
+                    type="text"
+                    placeholder="Enter what will be done on this date"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 bg-white focus:border-[#9E1B20] outline-none"
+                  />
+                </div>
+                <div>
+                  <button
+                    type="submit"
+                    class="w-full py-2 px-4 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer"
+                  >
+                    Add Event
+                  </button>
+                </div>
+              </form>
+              <p id="adminEventFeedback" class="hidden mt-2 text-xs font-medium"></p>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div>Sun</div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+              <div>Sat</div>
+            </div>
+            <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+            <!-- Scheduled Events List (Admin Input Info) -->
+            <div class="pt-4 border-t border-slate-200">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                Scheduled Sessions & Notes
+              </h2>
+              <div id="calendarEventsList" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. EXPERIMENTS SECTION (SINGLE CLEAN MANUAL SECTION)              -->
+        <!-- ================================================================= -->
+        <section id="section-experiments" class="workspace-section hidden space-y-6">
+          <div id="adminExperimentAddBox" class="hidden rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#9E1B20] mb-3">
+              Add Laboratory Experiment Protocol & PDF Manual
+            </h2>
+            <form id="adminAddExperimentForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="adminExpTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Experiment Title
+                  </label>
+                  <input
+                    id="adminExpTitle"
+                    type="text"
+                    placeholder="Enter experiment title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="adminExpPdfUpload" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Upload Experiment PDF (.pdf)
+                  </label>
+                  <input
+                    id="adminExpPdfUpload"
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#9E1B20] outline-none bg-white"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="adminExpAim" class="block text-xs font-semibold text-slate-700 mb-1">
+                    1. Aim
+                  </label>
+                  <textarea
+                    id="adminExpAim"
+                    rows="2"
+                    placeholder="Objective and purpose of the experiment..."
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                  ></textarea>
+                </div>
+                <div>
+                  <label for="adminExpChemicals" class="block text-xs font-semibold text-slate-700 mb-1">
+                    2. Chemicals Required
+                  </label>
+                  <textarea
+                    id="adminExpChemicals"
+                    rows="2"
+                    placeholder="List reagents, concentrations, and apparatus..."
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                  ></textarea>
+                </div>
+                <div>
+                  <label for="adminExpProcedure" class="block text-xs font-semibold text-slate-700 mb-1">
+                    3. Procedure
+                  </label>
+                  <textarea
+                    id="adminExpProcedure"
+                    rows="3"
+                    placeholder="Step-by-step experimental execution..."
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                  ></textarea>
+                </div>
+                <div>
+                  <label for="adminExpCalculations" class="block text-xs font-semibold text-slate-700 mb-1">
+                    4. Calculations
+                  </label>
+                  <textarea
+                    id="adminExpCalculations"
+                    rows="3"
+                    placeholder="Formulas, stoichiometry, and result derivations..."
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3">
+                <span id="adminExpFeedback" class="text-xs font-medium text-emerald-700 hidden"></span>
+                <button
+                  type="submit"
+                  class="px-5 py-2 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer ml-auto"
+                >
+                  Publish Experiment Protocol
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+                Experiments
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Published protocols with downloadable manuals and structured Aim, Chemicals Required, Procedure, and Calculations.
+              </p>
+            </div>
+            <div id="experimentsListContainer" class="space-y-4"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. CURRENT EXPERIMENT & CHEMICAL USAGE SECTION                    -->
+        <!-- ================================================================= -->
+        <section id="section-current-experiment" class="workspace-section hidden space-y-6">
+          <!-- STUDENT CURRENT EXPERIMENT VIEW -->
+          <div id="studentCurrentExpView" class="space-y-6">
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div class="md:col-span-8 space-y-2">
+                <h2 id="currentExpTitleHeading" class="text-base font-bold text-slate-900">
+                  Experiment Overview & Safety Note
+                </h2>
+                <p id="currentExpDescription" class="text-sm text-slate-600 leading-relaxed">
+                  No active experiment details entered yet.
+                </p>
+              </div>
+              <div class="md:col-span-4">
+                <img
+                  src="https://placehold.co/480x280/9E1B20/FFFFFF?text=Chemical+Lab+Station"
+                  alt="Chemical Laboratory Station"
+                  onerror="this.onerror=null;this.src='https://placehold.co/480x280/334155/FFFFFF?text=Lab+Station';"
+                  class="w-full h-40 object-cover rounded-lg border border-slate-200"
+                />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h2 class="text-lg font-bold text-slate-900 mb-1">
+                Usage
+              </h2>
+              <p class="text-xs text-slate-500 mb-4">
+                Chemicals categorized as hazardous display a red dot indicator and automatically notify the lab manager upon submission.
+              </p>
+
+              <form id="studentUsageForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="usageGroupNo" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Group No.
+                    </label>
+                    <input
+                      id="usageGroupNo"
+                      type="text"
+                      placeholder="Enter Group No."
+                      class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="usageExperimentName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Experiment Name:
+                    </label>
+                    <input
+                      id="usageExperimentName"
+                      type="text"
+                      placeholder="Enter Experiment Name"
+                      class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <!-- Dynamic Chemical & Amount Rows -->
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-700">Chemicals Used</span>
+                    <button
+                      type="button"
+                      id="addUsageChemicalRowBtn"
+                      class="px-3 py-1 rounded-md border border-[#9E1B20] text-[#9E1B20] hover:bg-[#9E1B20] hover:text-white text-xs font-semibold transition cursor-pointer"
+                    >
+                      + Add Chemical
+                    </button>
+                  </div>
+                  <datalist id="inventoryChemicalsDatalist"></datalist>
+                  <div id="usageChemicalRowsContainer" class="space-y-2.5"></div>
+                </div>
+
+                <div id="studentUsageFeedback" class="hidden rounded-lg p-3 text-xs font-medium"></div>
+
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer"
+                >
+                  Submit Usage Log
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ADMIN CURRENT EXPERIMENT & SIDE STATISTICS VIEW -->
+          <div id="adminCurrentExpView" class="hidden space-y-6">
+            <!-- Top Action Bar with Interactive Statistics Pop-Up Window Trigger -->
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#9E1B20]">
+                  Current Experiment Controls
+                </p>
+                <p class="text-xs text-slate-500">
+                  Open the interactive side pop-up window anytime for live statistics graphs.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="openStatsPopupBtn"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <span>Statistics Graph Window</span>
+              </button>
+            </div>
+
+            <!-- Hazardous Chemical Usage Notifications Banner -->
+            <div id="adminHazardNotificationsBox" class="rounded-xl bg-white border border-red-200 shadow-sm p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                  <h2 class="text-sm font-bold uppercase tracking-wider text-red-700">
+                    Hazardous Chemical (hazard_chem) Usage Notifications
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  id="clearHazardNotificationsBtn"
+                  class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                >
+                  Clear Alerts
+                </button>
+              </div>
+              <div id="adminHazardNotificationsList" class="space-y-2"></div>
+            </div>
+
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-[#9E1B20] mb-3">
+                Set Active Experiment Overview (Visible to Students)
+              </h2>
+              <form id="adminSetCurrentExpForm" class="space-y-3">
+                <div>
+                  <label for="adminActiveExpTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Active Experiment Title
+                  </label>
+                  <input
+                    id="adminActiveExpTitle"
+                    type="text"
+                    placeholder="Enter active experiment title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="adminActiveExpDesc" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Overview & Safety Note
+                  </label>
+                  <textarea
+                    id="adminActiveExpDesc"
+                    rows="2"
+                    placeholder="Enter safety instructions and experiment overview..."
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                  ></textarea>
+                </div>
+                <div class="flex justify-end">
+                  <button
+                    type="submit"
+                    class="px-5 py-2 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer"
+                  >
+                    Update Active Experiment
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Two-Column Layout: Left Logs Table + Separate hazard_chem Column | Right Statistics Window -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+              <!-- Left Column (7 cols): Submissions & Separate hazard_chem Usage Column -->
+              <div class="xl:col-span-7 rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+                <div>
+                  <h1 class="text-lg sm:text-xl font-bold text-slate-900">
+                    Student Usage Submissions
+                  </h1>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Includes a dedicated column for <code class="font-mono text-[#9E1B20]">hazard_chem</code> usage logs.
+                  </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50/70">
+                        <th class="py-3 px-3">Group No.</th>
+                        <th class="py-3 px-3">Experiment</th>
+                        <th class="py-3 px-3">All Chemicals & Amounts</th>
+                        <th class="py-3 px-3 text-red-700">hazard_chem Usage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminResponsesTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Right Side Statistics Window (5 cols): Group Usage + hazard_chem Group vs Quantity Charts -->
+              <aside class="xl:col-span-5 rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900">
+                    Usage Statistics Window
+                  </h2>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    Per-group consumption summary and <code class="font-mono text-[#9E1B20]">hazard_chem</code> charts (Group on X-axis, Quantity on Y-axis).
+                  </p>
+                </div>
+
+                <!-- Group-wise Total Usage Summary -->
+                <div class="space-y-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Group Usage Breakdown
+                  </h3>
+                  <div id="adminStatsGrid" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Per-hazard_chem Group (X) vs Quantity (Y) Graphs -->
+                <div class="pt-4 border-t border-slate-200 space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-red-700">
+                      hazard_chem Usage Charts (X: Group, Y: Quantity)
+                    </h3>
+                  </div>
+                  <div id="hazardChemChartsContainer" class="space-y-4"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. CHEMICALS SECTION (STUDENT REF & ADMIN INVENTORY + SIDE WINDOW)-->
+        <!-- ================================================================= -->
+        <section id="section-chemicals" class="workspace-section hidden space-y-6">
+          <!-- STUDENT CHEMICAL REFERENCE VIEW (CATEGORY + WIKIPEDIA EXTRA INFO) -->
+          <div id="studentChemicalsEbookView" class="space-y-6">
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">
+                  Chemicals Information
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500">
+                  View chemical category, hazard indicator (red dot for hazardous), manufacturing process, industrial application, and Wikipedia extra info.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  id="studentChemSearchInput"
+                  type="text"
+                  placeholder="Search chemical by name, category, or application..."
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                />
+                <select
+                  id="studentChemDangerFilter"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none bg-white"
+                >
+                  <option value="ALL">All Categories / Types</option>
+                  <option value="Dangerous">Hazardous / Dangerous</option>
+                  <option value="Non-Dangerous">Non-Dangerous</option>
+                </select>
+              </div>
+              <div id="studentChemicalCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- ADMIN CHEMICALS INVENTORY + CURRENT AMOUNT SIDE WINDOW -->
+          <div id="adminChemicalsInventoryView" class="hidden space-y-6">
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#9E1B20]">
+                  Inventory Analytics
+                </p>
+                <p class="text-xs text-slate-500">
+                  Launch the side pop-up graph window to inspect group consumption &amp; <code class="font-mono text-[#9E1B20]">hazard_chem</code> charts.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="openStatsPopupFromChemBtn"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#9E1B20] text-[#9E1B20] hover:bg-[#9E1B20] hover:text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <span>Pop-Up Statistics Graph</span>
+              </button>
+            </div>
+
+            <!-- Add Chemical Form -->
+            <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-[#9E1B20] mb-3">
+                Add Chemical to Inventory
+              </h2>
+              <form id="adminAddChemicalForm" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  <div>
+                    <label for="adminChemName" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Chemical Name
+                    </label>
+                    <input
+                      id="adminChemName"
+                      type="text"
+                      placeholder="e.g., Hydrochloric Acid"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="adminChemType" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Category / Type
+                    </label>
+                    <input
+                      id="adminChemType"
+                      type="text"
+                      placeholder="Dangerous / Non-Dangerous"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="adminChemAmount" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Current Amount
+                    </label>
+                    <input
+                      id="adminChemAmount"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="e.g., 500"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="adminChemUnit" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Unit
+                    </label>
+                    <input
+                      id="adminChemUnit"
+                      type="text"
+                      placeholder="mL or g"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="adminChemThreshold" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Min Threshold
+                    </label>
+                    <input
+                      id="adminChemThreshold"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="e.g., 100"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="adminChemProcess" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Manufacturing Process
+                    </label>
+                    <input
+                      id="adminChemProcess"
+                      type="text"
+                      placeholder="Optional manufacturing summary"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="adminChemApp" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Industrial Application
+                    </label>
+                    <input
+                      id="adminChemApp"
+                      type="text"
+                      placeholder="Optional application summary"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="adminChemWiki" class="block text-xs font-semibold text-slate-700 mb-1">
+                      Wikipedia / Extra Info URL
+                    </label>
+                    <input
+                      id="adminChemWiki"
+                      type="url"
+                      placeholder="https://en.wikipedia.org/wiki/..."
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                  <span id="adminChemicalFeedback" class="text-xs font-medium text-emerald-700 hidden"></span>
+                  <button
+                    type="submit"
+                    class="px-5 py-2 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer ml-auto"
+                  >
+                    Add Chemical
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Main Inventory Table + Current Amount & Out of Stock Side Window -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+              <div class="xl:col-span-7 rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900">
+                      Chemical Inventory
+                    </h1>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Filter by category/type or threshold status.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    id="filterBelowThresholdBtn"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+                  >
+                    Below Threshold Only
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    id="adminChemSearchInput"
+                    type="text"
+                    placeholder="Search chemical or type..."
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none"
+                  />
+                  <select
+                    id="adminChemTypeFilter"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] outline-none bg-white"
+                  >
+                    <option value="ALL">All Types</option>
+                  </select>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50/70">
+                        <th class="py-3 px-3">Chemical</th>
+                        <th class="py-3 px-3">Type</th>
+                        <th class="py-3 px-3">Threshold</th>
+                        <th class="py-3 px-3">Status</th>
+                        <th class="py-3 px-3 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminChemicalsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Side Window: Current Amount Tabular Read + Out of Stock Chemicals -->
+              <aside class="xl:col-span-5 space-y-6">
+                <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+                  <div>
+                    <h2 class="text-base font-bold text-slate-900">
+                      Current Amount
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                      Live tabular readout of current amounts with inline Update buttons.
+                    </p>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50/70">
+                          <th class="py-2.5 px-2.5">Chemical</th>
+                          <th class="py-2.5 px-2.5">Current Amount</th>
+                          <th class="py-2.5 px-2.5">Set Value</th>
+                        </tr>
+                      </thead>
+                      <tbody id="currentAmountSideTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="rounded-xl bg-white border border-red-200 shadow-sm p-5 sm:p-6 space-y-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-red-700">
+                      Out of Stock Chemicals
+                    </h2>
+                  </div>
+                  <p class="text-xs text-slate-500">
+                    Chemicals whose current amount is below their minimum threshold.
+                  </p>
+                  <div id="outOfStockChemicalsList" class="space-y-2"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- INTERACTIVE SIDE POP-UP STATISTICS GRAPH WINDOW                   -->
+        <!-- ================================================================= -->
+        <div
+          id="statsPopupBackdrop"
+          class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-[1px] z-40 transition-opacity"
+        ></div>
+        <aside
+          id="statsPopupWindow"
+          aria-label="Interactive Statistics Graph Window"
+          class="hidden fixed top-16 right-3 sm:right-6 bottom-4 w-[calc(100vw-1.5rem)] sm:w-[440px] md:w-[480px] z-50 rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+        >
+          <!-- Pop-Up Header -->
+          <div class="bg-[#9E1B20] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+            <div class="flex items-center gap-2.5">
+              <div class="h-8 w-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold leading-tight">
+                  Statistics Graph Window
+                </h2>
+                <p class="text-[11px] text-white/80">
+                  Interactive Group &amp; <code class="font-mono">hazard_chem</code> Graphs
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="closeStatsPopupBtn"
+              aria-label="Close statistics window"
+              class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Interactive Filter Controls Inside Pop-Up -->
+          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <label for="popupHazardFilterSelect" class="text-xs font-semibold text-slate-700">
+              Filter <code class="font-mono text-[#9E1B20]">hazard_chem</code> Graph:
+            </label>
+            <select
+              id="popupHazardFilterSelect"
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 focus:border-[#9E1B20] outline-none"
+            >
+              <option value="ALL">All Hazardous Chemicals</option>
+            </select>
+          </div>
+
+          <!-- Pop-Up Scrollable Body -->
+          <div class="p-5 overflow-y-auto space-y-5 flex-1">
+            <!-- Group Consumption Interactive Summary -->
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Group Usage Summary
+              </h3>
+              <div id="popupGroupSummaryList" class="space-y-2"></div>
+            </div>
+
+            <!-- Interactive hazard_chem Bar Charts (X: Group, Y: Quantity) -->
+            <div class="pt-3 border-t border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-red-700">
+                    hazard_chem Graphs (X: Group, Y: Quantity)
+                  </h3>
+                </div>
+                <span id="popupSelectedBarReadout" class="text-[11px] font-semibold text-[#9E1B20]">
+                  Hover/click a bar
+                </span>
+              </div>
+              <div id="popupHazardChartsContainer" class="space-y-4"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================================================================= -->
+        <!-- 5. READING MATERIAL SECTION                                       -->
+        <!-- ================================================================= -->
+        <section id="section-reading-material" class="workspace-section hidden space-y-6">
+          <div id="adminReadingAddBox" class="hidden rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#9E1B20] mb-3">
+              Add Reading Material Document
+            </h2>
+            <form id="adminAddReadingForm" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="adminDocTitle" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Document Title
+                  </label>
+                  <input
+                    id="adminDocTitle"
+                    type="text"
+                    placeholder="Enter document title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="adminDocFileUpload" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Upload File (Any Document)
+                  </label>
+                  <input
+                    id="adminDocFileUpload"
+                    type="file"
+                    class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#9E1B20] outline-none bg-white"
+                  />
+                </div>
+                <div>
+                  <label for="adminDocPdfUpload" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Upload PDF File (.pdf)
+                  </label>
+                  <input
+                    id="adminDocPdfUpload"
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-800 focus:border-[#9E1B20] outline-none bg-white"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="adminDocSummary" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Summary / Document Notes
+                </label>
+                <textarea
+                  id="adminDocSummary"
+                  rows="3"
+                  placeholder="Enter summary or document notes..."
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                ></textarea>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span id="adminReadingFeedback" class="text-xs font-medium text-emerald-700 hidden"></span>
+                <button
+                  type="submit"
+                  class="px-5 py-2 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer ml-auto"
+                >
+                  Add Document
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+                Reading Material & Safety Handouts
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Downloadable PDF guides, SOPs, and laboratory reference sheets uploaded by instructors.
+              </p>
+            </div>
+            <div id="readingMaterialsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. INSTRUCTOR DETAILS SECTION                                     -->
+        <!-- ================================================================= -->
+        <section id="section-instructors" class="workspace-section hidden space-y-6">
+          <div id="adminInstructorAddBox" class="hidden rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#9E1B20] mb-3">
+              Add Laboratory Instructor
+            </h2>
+            <form id="adminAddInstructorForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <div>
+                <label for="adminInstName" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Instructor Name
+                </label>
+                <input
+                  id="adminInstName"
+                  type="text"
+                  placeholder="Enter instructor name"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                />
+              </div>
+              <div>
+                <label for="adminInstDesignation" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Designation
+                </label>
+                <input
+                  id="adminInstDesignation"
+                  type="text"
+                  placeholder="Enter designation"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                />
+              </div>
+              <div>
+                <label for="adminInstEmail" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Email Address
+                </label>
+                <input
+                  id="adminInstEmail"
+                  type="email"
+                  placeholder="Enter email address"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-[#9E1B20] focus:ring-2 focus:ring-[#9E1B20]/20 outline-none"
+                />
+              </div>
+              <div>
+                <button
+                  type="submit"
+                  class="w-full py-2 px-4 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-sm font-semibold transition cursor-pointer"
+                >
+                  Add
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+                Faculty & Laboratory Instructor Directory
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Contact details for course faculty and laboratory managers.
+              </p>
+            </div>
+            <div id="instructorsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 3. APPLICATION JAVASCRIPT                                               -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const STORAGE_KEY = "iitd_ad_chem_lab_state_v3_empty";
+      // Global list of hazardous chemical names (chemicals with red dot indicator)
+      let hazard_chem = [];
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function deriveDisplayName(email, entryNo) {
+        if (email && email.includes("@")) {
+          const localPart = email.split("@")[0].replace(/[0-9._-]+/g, " ").trim();
+          if (localPart) {
+            return localPart
+              .split(/\s+/)
+              .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+              .join(" ");
+          }
+        }
+        return entryNo ? `Attendee (${entryNo})` : "Attendee";
+      }
+
+      const defaultState = {
+        calendarEvents: [],
+        experiments: [],
+        currentExperiment: {
+          title: "Current Laboratory Experiment",
+          description: "No active experiment details entered yet."
+        },
+        usageResponses: [],
+        hazardNotifications: [],
+        chemicals: [],
+        readingMaterials: [],
+        instructors: []
+      };
+
+      function syncHazardChemList(chemicalsList) {
+        hazard_chem = (chemicalsList || [])
+          .filter((c) => classifyDangerType(c) === "Dangerous")
+          .map((c) => c.name);
+        window.hazard_chem = hazard_chem;
+        return hazard_chem;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          const stateObj = {
+            calendarEvents: Array.isArray(parsed.calendarEvents) ? parsed.calendarEvents : [],
+            experiments: Array.isArray(parsed.experiments) ? parsed.experiments : [],
+            currentExperiment:
+              parsed.currentExperiment && typeof parsed.currentExperiment === "object"
+                ? parsed.currentExperiment
+                : structuredClone(defaultState.currentExperiment),
+            usageResponses: Array.isArray(parsed.usageResponses) ? parsed.usageResponses : [],
+            hazardNotifications: Array.isArray(parsed.hazardNotifications) ? parsed.hazardNotifications : [],
+            chemicals: Array.isArray(parsed.chemicals) ? parsed.chemicals : [],
+            readingMaterials: Array.isArray(parsed.readingMaterials) ? parsed.readingMaterials : [],
+            instructors: Array.isArray(parsed.instructors) ? parsed.instructors : []
+          };
+          syncHazardChemList(stateObj.chemicals);
+          return stateObj;
+        } catch (err) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      let appState = loadState();
+
+      function saveState() {
+        syncHazardChemList(appState.chemicals);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      let isManagerMode = false;
+      let currentUser = null;
+      let activeNavSection = "calendar";
+      const nowDate = new Date();
+      let calendarYear = nowDate.getFullYear();
+      let calendarMonth = nowDate.getMonth();
+      let showOnlyBelowThreshold = false;
+      let usageChemicalRows = [{ chemical: "", amount: "" }];
+
+      // DOM References
+      const loginScreen = document.getElementById("loginScreen");
+      const workspaceScreen = document.getElementById("workspaceScreen");
+      const loginForm = document.getElementById("loginForm");
+      const adminNameContainer = document.getElementById("adminNameContainer");
+      const adminNameInput = document.getElementById("adminName");
+      const entryNoContainer = document.getElementById("entryNoContainer");
+      const entryNoInput = document.getElementById("entryNo");
+      const emailLabel = document.getElementById("emailLabel");
+      const emailInput = document.getElementById("email");
+      const passwordContainer = document.getElementById("passwordContainer");
+      const passwordInput = document.getElementById("studentPassword");
+      const managerCodeContainer = document.getElementById("managerCodeContainer");
+      const accessCodeInput = document.getElementById("accessCode");
+      const modeBadgeText = document.getElementById("modeBadgeText");
+      const flaskBadgeSvg = document.getElementById("flaskBadgeSvg");
+      const shieldBadgeSvg = document.getElementById("shieldBadgeSvg");
+      const formHeading = document.getElementById("formHeading");
+      const formSubtitle = document.getElementById("formSubtitle");
+      const toggleModeBtn = document.getElementById("toggleModeBtn");
+      const loginErrorBox = document.getElementById("loginErrorBox");
+      const loginErrorText = document.getElementById("loginErrorText");
+      const workspaceSidebar = document.getElementById("workspaceSidebar");
+      const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
+      const workspaceSignOutBtn = document.getElementById("workspaceSignOutBtn");
+      const resetAllDataBtn = document.getElementById("resetAllDataBtn");
+
+      function showError(msg) {
+        loginErrorText.textContent = msg;
+        loginErrorBox.classList.remove("hidden");
+      }
+
+      function clearError() {
+        loginErrorText.textContent = "";
+        loginErrorBox.classList.add("hidden");
+      }
+
+      function updateModeUI() {
+        clearError();
+        if (isManagerMode) {
+          adminNameContainer.classList.remove("hidden");
+          entryNoContainer.classList.add("hidden");
+          passwordContainer.classList.add("hidden");
+          emailLabel.textContent = "Email ID";
+          emailInput.placeholder = "Enter email ID";
+          managerCodeContainer.classList.remove("hidden");
+          modeBadgeText.textContent = "INSTRUCTOR / MANAGER";
+          flaskBadgeSvg.classList.add("hidden");
+          shieldBadgeSvg.classList.remove("hidden");
+          formHeading.textContent = "Instructor / Manager sign-in";
+          formSubtitle.textContent = "Use your name, email ID, and access code to sign in.";
+          toggleModeBtn.textContent = "Back to Lab Attendee Sign-in";
+        } else {
+          adminNameContainer.classList.add("hidden");
+          entryNoContainer.classList.remove("hidden");
+          passwordContainer.classList.remove("hidden");
+          emailLabel.textContent = "Institute e-mail address";
+          emailInput.placeholder = "Enter institute e-mail address";
+          managerCodeContainer.classList.add("hidden");
+          modeBadgeText.textContent = "LAB ATTENDEE SIGN-IN";
+          flaskBadgeSvg.classList.remove("hidden");
+          shieldBadgeSvg.classList.add("hidden");
+          formHeading.textContent = "Chemical Laboratory Login";
+          formSubtitle.textContent = "Use your entry no., institute e-mail address, and password to sign in.";
+          toggleModeBtn.textContent = "If an instructor / lab manager, click here to login";
+        }
+      }
+
+      toggleModeBtn.addEventListener("click", function () {
+        isManagerMode = !isManagerMode;
+        updateModeUI();
+      });
+
+      document.getElementById("toggleStudentPwdBtn").addEventListener("click", function () {
+        passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+      });
+
+      document.getElementById("toggleAccessCodeBtn").addEventListener("click", function () {
+        accessCodeInput.type = accessCodeInput.type === "password" ? "text" : "password";
+      });
+
+      function openMobileDrawer() {
+        workspaceSidebar.classList.remove("-translate-x-full");
+        mobileDrawerBackdrop.classList.remove("hidden");
+      }
+
+      function closeMobileDrawer() {
+        workspaceSidebar.classList.add("-translate-x-full");
+        mobileDrawerBackdrop.classList.add("hidden");
+      }
+
+      const mobileMenuToggleBtn = document.getElementById("mobileMenuToggleBtn");
+      if (mobileMenuToggleBtn) {
+        mobileMenuToggleBtn.addEventListener("click", openMobileDrawer);
+      }
+      const closeMobileDrawerBtn = document.getElementById("closeMobileDrawerBtn");
+      if (closeMobileDrawerBtn) {
+        closeMobileDrawerBtn.addEventListener("click", closeMobileDrawer);
+      }
+      if (mobileDrawerBackdrop) {
+        mobileDrawerBackdrop.addEventListener("click", closeMobileDrawer);
+      }
+
+      function setActiveSection(sectionKey) {
+        activeNavSection = sectionKey;
+        document.querySelectorAll(".workspace-section").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== `section-${sectionKey}`);
+        });
+        document.querySelectorAll(".nav-item-btn").forEach((btn) => {
+          const isActive = btn.getAttribute("data-nav") === sectionKey;
+          btn.classList.toggle("bg-[#9E1B20]", isActive);
+          btn.classList.toggle("text-white", isActive);
+          btn.classList.toggle("text-slate-700", !isActive);
+          btn.classList.toggle("hover:bg-slate-100", !isActive);
+        });
+        closeMobileDrawer();
+      }
+
+      document.querySelectorAll(".nav-item-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-nav");
+          if (target) setActiveSection(target);
+        });
+      });
+
+      function enterWorkspace(user) {
+        currentUser = user;
+        const isAdmin = user.role === "Lab Manager";
+
+        const headerUserName = document.getElementById("headerUserName");
+        const headerRoleBadge = document.getElementById("headerRoleBadge");
+        const sidebarUserEmail = document.getElementById("sidebarUserEmail");
+        const chemicalsNavLabel = document.getElementById("chemicalsNavLabel");
+
+        if (headerUserName) headerUserName.textContent = user.name;
+        if (headerRoleBadge) headerRoleBadge.textContent = user.role;
+        if (sidebarUserEmail) sidebarUserEmail.textContent = user.email;
+        if (chemicalsNavLabel) {
+          chemicalsNavLabel.textContent = isAdmin ? "Chemicals Inventory" : "Chemicals";
+        }
+
+        const adminCalendarAddBox = document.getElementById("adminCalendarAddBox");
+        const adminExperimentAddBox = document.getElementById("adminExperimentAddBox");
+        const adminReadingAddBox = document.getElementById("adminReadingAddBox");
+        const adminInstructorAddBox = document.getElementById("adminInstructorAddBox");
+
+        if (adminCalendarAddBox) adminCalendarAddBox.classList.toggle("hidden", !isAdmin);
+        if (adminExperimentAddBox) adminExperimentAddBox.classList.toggle("hidden", !isAdmin);
+        if (adminReadingAddBox) adminReadingAddBox.classList.toggle("hidden", !isAdmin);
+        if (adminInstructorAddBox) adminInstructorAddBox.classList.toggle("hidden", !isAdmin);
+
+        loginScreen.classList.add("hidden");
+        workspaceScreen.classList.remove("hidden");
+
+        renderCalendar();
+        renderExperimentsSection();
+        renderCurrentExperimentSection();
+        renderChemicalsSection();
+        renderReadingMaterials();
+        renderInstructors();
+        setActiveSection(activeNavSection || "calendar");
+      }
+
+      if (resetAllDataBtn) {
+        resetAllDataBtn.addEventListener("click", function () {
+          appState = structuredClone(defaultState);
+          saveState();
+          renderCalendar();
+          renderExperimentsSection();
+          renderCurrentExperimentSection();
+          renderChemicalsSection();
+          renderReadingMaterials();
+          renderInstructors();
+        });
+      }
+
+      function formatDateKey(year, monthIndex, day) {
+        const mm = String(monthIndex + 1).padStart(2, "0");
+        const dd = String(day).padStart(2, "0");
+        return `${year}-${mm}-${dd}`;
+      }
+
+      function normalizeDateKey(rawDate) {
+        if (!rawDate) return "";
+        const trimmed = String(rawDate).trim();
+        const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (isoMatch) {
+          return `${isoMatch[1]}-${isoMatch[2].padStart(2, "0")}-${isoMatch[3].padStart(2, "0")}`;
+        }
+        const parsed = new Date(trimmed);
+        if (!Number.isNaN(parsed.getTime())) {
+          return formatDateKey(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+        }
+        return trimmed;
+      }
+
+      function renderCalendar() {
+        const gridEl = document.getElementById("calendarDaysGrid");
+        const monthLabelEl = document.getElementById("calendarMonthYearLabel");
+        const upcomingEl = document.getElementById("calendarEventsList");
+        if (!gridEl || !monthLabelEl) return;
+
+        const monthNames = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        monthLabelEl.textContent = `${monthNames[calendarMonth]} ${calendarYear}`;
+        gridEl.innerHTML = "";
+
+        const firstDayOfWeek = new Date(calendarYear, calendarMonth, 1).getDay();
+        const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const emptyCell = document.createElement("div");
+          emptyCell.className = "h-14 sm:h-16 rounded-lg bg-slate-50/60 border border-slate-100";
+          gridEl.appendChild(emptyCell);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateKey = formatDateKey(calendarYear, calendarMonth, day);
+          const dayEvents = appState.calendarEvents.filter(
+            (ev) => normalizeDateKey(ev.date) === dateKey
+          );
+          const hasEvents = dayEvents.length > 0;
+
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = `h-14 sm:h-16 rounded-lg border p-1.5 flex flex-col items-center justify-between transition cursor-pointer ${
+            hasEvents
+              ? "border-[#9E1B20]/40 bg-[#9E1B20]/[0.04] hover:bg-[#9E1B20]/[0.08]"
+              : "border-slate-200 bg-white hover:bg-slate-50"
+          }`;
+
+          const numSpan = document.createElement("span");
+          numSpan.className = `text-xs sm:text-sm font-semibold ${
+            hasEvents ? "text-[#9E1B20]" : "text-slate-700"
+          }`;
+          numSpan.textContent = String(day);
+          cell.appendChild(numSpan);
+
+          if (hasEvents) {
+            const dotsRow = document.createElement("div");
+            dotsRow.className = "flex items-center justify-center gap-1 pb-0.5";
+            const dotCount = Math.min(dayEvents.length, 3);
+            for (let d = 0; d < dotCount; d++) {
+              const dot = document.createElement("span");
+              dot.className = "w-2 h-2 rounded-full bg-[#9E1B20] inline-block shrink-0";
+              dotsRow.appendChild(dot);
+            }
+            cell.appendChild(dotsRow);
+            cell.title = dayEvents.map((ev) => ev.title).join(", ");
+          } else {
+            const spacer = document.createElement("span");
+            spacer.className = "h-2";
+            cell.appendChild(spacer);
+          }
+
+          gridEl.appendChild(cell);
+        }
+
+        if (upcomingEl) {
+          upcomingEl.innerHTML = "";
+          if (appState.calendarEvents.length === 0) {
+            upcomingEl.innerHTML =
+              '<p class="text-xs text-slate-500">No scheduled events yet.</p>';
+          } else {
+            const sorted = [...appState.calendarEvents].sort((a, b) =>
+              normalizeDateKey(a.date).localeCompare(normalizeDateKey(b.date))
+            );
+            sorted.forEach((ev) => {
+              const item = document.createElement("div");
+              item.className =
+                "flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs";
+              item.innerHTML = `
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-[#9E1B20] shrink-0"></span>
+                  <span class="font-semibold text-slate-900 truncate">${escapeHtml(ev.title)}</span>
+                </div>
+                <span class="text-slate-500 shrink-0">${escapeHtml(normalizeDateKey(ev.date))}</span>
+              `;
+              upcomingEl.appendChild(item);
+            });
+          }
+        }
+      }
+
+      const adminAddEventForm = document.getElementById("adminAddEventForm");
+      if (adminAddEventForm) {
+        adminAddEventForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const dateEl = document.getElementById("adminEventDate");
+          const titleEl = document.getElementById("adminEventTitle");
+          const feedbackEl = document.getElementById("adminEventFeedback");
+
+          const normalizedDate = normalizeDateKey(dateEl ? dateEl.value : "");
+          const titleVal = titleEl ? titleEl.value.trim() : "";
+
+          if (!normalizedDate || !titleVal) {
+            if (feedbackEl) {
+              feedbackEl.textContent = "Please select a date and enter an event title.";
+              feedbackEl.className = "text-xs font-medium text-red-600";
+              feedbackEl.classList.remove("hidden");
+            }
+            return;
+          }
+
+          appState.calendarEvents.push({
+            id: "evt-" + Date.now(),
+            date: normalizedDate,
+            title: titleVal
+          });
+          saveState();
+
+          const parts = normalizedDate.split("-");
+          if (parts.length === 3) {
+            calendarYear = parseInt(parts[0], 10);
+            calendarMonth = parseInt(parts[1], 10) - 1;
+          }
+
+          if (dateEl) dateEl.value = "";
+          if (titleEl) titleEl.value = "";
+          if (feedbackEl) {
+            feedbackEl.textContent = `Added "${titleVal}" on ${normalizedDate}.`;
+            feedbackEl.className = "text-xs font-medium text-emerald-700";
+            feedbackEl.classList.remove("hidden");
+          }
+
+          renderCalendar();
+        });
+      }
+
+      document.getElementById("prevMonthBtn").addEventListener("click", function () {
+        calendarMonth -= 1;
+        if (calendarMonth < 0) {
+          calendarMonth = 11;
+          calendarYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("nextMonthBtn").addEventListener("click", function () {
+        calendarMonth += 1;
+        if (calendarMonth > 11) {
+          calendarMonth = 0;
+          calendarYear += 1;
+        }
+        renderCalendar();
+      });
+
+      // =====================================================================
+      // 2. EXPERIMENTS DIRECTORY LOGIC
+      // =====================================================================
+      document.getElementById("adminAddExperimentForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const titleEl = document.getElementById("adminExpTitle");
+        const pdfEl = document.getElementById("adminExpPdfUpload");
+        const aimEl = document.getElementById("adminExpAim");
+        const chemEl = document.getElementById("adminExpChemicals");
+        const procEl = document.getElementById("adminExpProcedure");
+        const calcEl = document.getElementById("adminExpCalculations");
+        const feedbackEl = document.getElementById("adminExpFeedback");
+
+        const titleVal = titleEl.value.trim();
+        if (!titleVal) {
+          if (feedbackEl) {
+            feedbackEl.textContent = "Please enter an experiment title.";
+            feedbackEl.className = "text-xs font-medium text-red-600";
+            feedbackEl.classList.remove("hidden");
+          }
+          return;
+        }
+
+        const pdfFile = pdfEl && pdfEl.files && pdfEl.files[0] ? pdfEl.files[0] : null;
+        let pdfFileName = pdfFile ? pdfFile.name : "";
+        let pdfDataUrl = "";
+        if (pdfFile) {
+          try {
+            pdfDataUrl = await readFileAsDataUrl(pdfFile);
+          } catch (err) {
+            pdfDataUrl = "";
+          }
+        }
+
+        appState.experiments.push({
+          id: "exp-" + Date.now(),
+          title: titleVal,
+          aim: aimEl.value.trim(),
+          chemicalsRequired: chemEl.value.trim(),
+          procedure: procEl.value.trim(),
+          calculations: calcEl.value.trim(),
+          pdfFileName,
+          pdfDataUrl,
+          createdAt: new Date().toLocaleDateString()
+        });
+        saveState();
+
+        titleEl.value = "";
+        if (pdfEl) pdfEl.value = "";
+        aimEl.value = "";
+        chemEl.value = "";
+        procEl.value = "";
+        calcEl.value = "";
+
+        if (feedbackEl) {
+          feedbackEl.textContent = `Published "${titleVal}".`;
+          feedbackEl.className = "text-xs font-medium text-emerald-700";
+          feedbackEl.classList.remove("hidden");
+        }
+
+        renderExperimentsSection();
+      });
+
+      // =====================================================================
+      // 3. CURRENT EXPERIMENT, HAZARD_CHEM ALERTS & STATISTICS LOGIC
+      // =====================================================================
+      function parseNumericAmount(raw) {
+        const match = String(raw || "").match(/([0-9]+(?:\.[0-9]+)?)/);
+        return match ? parseFloat(match[1]) : 0;
+      }
+
+      function isHazardousChemicalName(chemName) {
+        const target = String(chemName || "").trim().toLowerCase();
+        if (!target) return false;
+        syncHazardChemList(appState.chemicals);
+        return hazard_chem.some((h) => h.toLowerCase() === target);
+      }
+
+      function syncInventoryDatalist() {
+        const datalist = document.getElementById("inventoryChemicalsDatalist");
+        if (!datalist) return;
+        datalist.innerHTML = "";
+        appState.chemicals.forEach((chem) => {
+          const opt = document.createElement("option");
+          opt.value = chem.name;
+          datalist.appendChild(opt);
+        });
+      }
+
+      function renderUsageChemicalRows() {
+        const container = document.getElementById("usageChemicalRowsContainer");
+        container.innerHTML = "";
+        syncInventoryDatalist();
+
+        usageChemicalRows.forEach((row, idx) => {
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center";
+
+          const chemWrap = document.createElement("div");
+          chemWrap.className = "sm:col-span-6 relative flex items-center";
+
+          const chemInput = document.createElement("input");
+          chemInput.type = "text";
+          chemInput.setAttribute("list", "inventoryChemicalsDatalist");
+          chemInput.placeholder = "Chemical name";
+          chemInput.value = row.chemical;
+          chemInput.className =
+            "w-full rounded-lg border border-slate-300 px-3 py-2 pr-28 text-sm text-slate-900 focus:border-[#9E1B20] outline-none";
+
+          const hazardBadge = document.createElement("span");
+          const updateRowHazardBadge = () => {
+            const isHaz = isHazardousChemicalName(chemInput.value);
+            if (isHaz) {
+              hazardBadge.className =
+                "absolute right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200 pointer-events-none";
+              hazardBadge.innerHTML =
+                '<span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>hazard_chem';
+            } else {
+              hazardBadge.className = "hidden";
+              hazardBadge.innerHTML = "";
+            }
+          };
+          updateRowHazardBadge();
+
+          chemInput.addEventListener("input", function () {
+            usageChemicalRows[idx].chemical = chemInput.value;
+            updateRowHazardBadge();
+          });
+
+          chemWrap.appendChild(chemInput);
+          chemWrap.appendChild(hazardBadge);
+
+          const amtInput = document.createElement("input");
+          amtInput.type = "text";
+          amtInput.placeholder = "Amount used (e.g., 15 mL)";
+          amtInput.value = row.amount;
+          amtInput.className =
+            "sm:col-span-4 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#9E1B20] outline-none";
+          amtInput.addEventListener("input", function () {
+            usageChemicalRows[idx].amount = amtInput.value;
+          });
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.textContent = "Remove";
+          removeBtn.className =
+            "sm:col-span-2 py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer";
+          removeBtn.addEventListener("click", function () {
+            if (usageChemicalRows.length > 1) {
+              usageChemicalRows.splice(idx, 1);
+              renderUsageChemicalRows();
+            }
+          });
+
+          rowDiv.appendChild(chemWrap);
+          rowDiv.appendChild(amtInput);
+          rowDiv.appendChild(removeBtn);
+          container.appendChild(rowDiv);
+        });
+      }
+
+      document.getElementById("addUsageChemicalRowBtn").addEventListener("click", function () {
+        usageChemicalRows.push({ chemical: "", amount: "" });
+        renderUsageChemicalRows();
+      });
+
+      document.getElementById("studentUsageForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const groupEl = document.getElementById("usageGroupNo");
+        const expEl = document.getElementById("usageExperimentName");
+        const feedback = document.getElementById("studentUsageFeedback");
+
+        const groupVal = groupEl.value.trim();
+        const expVal = expEl.value.trim() || appState.currentExperiment.title || "Current Experiment";
+
+        if (!groupVal) {
+          feedback.textContent = "Please enter your Group No.";
+          feedback.className = "rounded-lg p-3 text-xs font-medium bg-red-50 text-red-700 border border-red-200";
+          feedback.classList.remove("hidden");
+          return;
+        }
+
+        const validPairs = usageChemicalRows.filter(
+          (r) => r.chemical.trim() !== "" && r.amount.trim() !== ""
+        );
+        if (validPairs.length === 0) {
+          feedback.textContent = "Please enter at least one chemical name and amount used.";
+          feedback.className = "rounded-lg p-3 text-xs font-medium bg-red-50 text-red-700 border border-red-200";
+          feedback.classList.remove("hidden");
+          return;
+        }
+
+        const chemicalsArr = validPairs.map((r) => r.chemical.trim());
+        const amountsArr = validPairs.map((r) => r.amount.trim());
+
+        appState.usageResponses.push({
+          id: "use-" + Date.now(),
+          groupNo: groupVal,
+          experimentName: expVal,
+          chemicals: chemicalsArr,
+          amounts: amountsArr
+        });
+
+        // Trigger notification to admin for any chemical marked with red dot / in hazard_chem
+        const triggeredHazards = [];
+        validPairs.forEach((pair) => {
+          const chemClean = pair.chemical.trim();
+          const amtClean = pair.amount.trim();
+          if (isHazardousChemicalName(chemClean)) {
+            const notif = {
+              id: "haz-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+              groupNo: groupVal,
+              experimentName: expVal,
+              chemical: chemClean,
+              amountUsed: amtClean,
+              timestamp: new Date().toLocaleTimeString()
+            };
+            appState.hazardNotifications.unshift(notif);
+            triggeredHazards.push(`${chemClean} (${amtClean})`);
+          }
+        });
+
+        saveState();
+
+        groupEl.value = "";
+        expEl.value = "";
+        usageChemicalRows = [{ chemical: "", amount: "" }];
+        renderUsageChemicalRows();
+
+        feedback.textContent =
+          triggeredHazards.length > 0
+            ? `Usage log submitted. Admin notified of hazardous chemical (hazard_chem) usage: ${triggeredHazards.join(", ")}.`
+            : "Usage log submitted.";
+        feedback.className =
+          "rounded-lg p-3 text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        feedback.classList.remove("hidden");
+      });
+
+      const clearHazardNotifBtn = document.getElementById("clearHazardNotificationsBtn");
+      if (clearHazardNotifBtn) {
+        clearHazardNotifBtn.addEventListener("click", function () {
+          appState.hazardNotifications = [];
+          saveState();
+          renderCurrentExperimentSection();
+        });
+      }
+
+      document.getElementById("adminSetCurrentExpForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        appState.currentExperiment = {
+          title: document.getElementById("adminActiveExpTitle").value.trim() || "Current Laboratory Experiment",
+          description: document.getElementById("adminActiveExpDesc").value.trim() || ""
+        };
+        saveState();
+        renderCurrentExperimentSection();
+      });
+
+      function renderHazardChemCharts(container, selectedHazardName = "ALL", readoutEl = null) {
+        container.innerHTML = "";
+        syncHazardChemList(appState.chemicals);
+
+        const targetHazards =
+          selectedHazardName && selectedHazardName !== "ALL"
+            ? hazard_chem.filter((h) => h.toLowerCase() === selectedHazardName.toLowerCase())
+            : hazard_chem;
+
+        if (targetHazards.length === 0) {
+          container.innerHTML =
+            '<p class="text-xs text-slate-500">No hazardous chemicals (hazard_chem) registered in inventory yet.</p>';
+          return;
+        }
+
+        targetHazards.forEach((hName) => {
+          const invChem = appState.chemicals.find((c) => c.name.toLowerCase() === hName.toLowerCase());
+          const unitLabel = invChem && invChem.unit ? invChem.unit : "units";
+
+          // Aggregate quantity per Group (X-axis = Group, Y-axis = Quantity)
+          const groupTotalsMap = new Map();
+          appState.usageResponses.forEach((resp) => {
+            const grp = resp.groupNo || "Unknown";
+            if (!groupTotalsMap.has(grp)) groupTotalsMap.set(grp, 0);
+
+            resp.chemicals.forEach((cName, idx) => {
+              if (cName.toLowerCase() === hName.toLowerCase()) {
+                const qty = parseNumericAmount(resp.amounts[idx]);
+                groupTotalsMap.set(grp, groupTotalsMap.get(grp) + qty);
+              }
+            });
+          });
+
+          const groupEntries = Array.from(groupTotalsMap.entries());
+          const maxQty = Math.max(1, ...groupEntries.map(([, val]) => val));
+
+          const chartCard = document.createElement("div");
+          chartCard.className = "rounded-lg border border-red-200/80 bg-red-50/30 p-3.5 space-y-2.5";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center justify-between gap-2";
+          header.innerHTML = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>
+              <span class="text-xs font-bold text-slate-900">${escapeHtml(hName)}</span>
+            </div>
+            <span class="text-[10px] font-semibold text-slate-500">Y: Quantity (${escapeHtml(unitLabel)})</span>
+          `;
+          chartCard.appendChild(header);
+
+          if (groupEntries.length === 0) {
+            const emptyMsg = document.createElement("p");
+            emptyMsg.className = "text-[11px] text-slate-500 py-2";
+            emptyMsg.textContent = "No group usage recorded for this hazardous chemical yet.";
+            chartCard.appendChild(emptyMsg);
+          } else {
+            // Vertical Bar Chart: X-axis = Group, Y-axis = Quantity
+            const plotArea = document.createElement("div");
+            plotArea.className =
+              "h-36 pt-4 pb-1 px-2 rounded bg-white border border-slate-200 flex items-end justify-around gap-2";
+
+            groupEntries.forEach(([grpLabel, qtyVal]) => {
+              const heightPct = Math.max(6, Math.round((qtyVal / maxQty) * 100));
+              const colWrap = document.createElement("div");
+              colWrap.className = "flex-1 h-full flex flex-col items-center justify-end gap-1 min-w-0";
+
+              const valTag = document.createElement("span");
+              valTag.className = "text-[10px] font-bold text-red-700 truncate";
+              valTag.textContent = `${qtyVal}`;
+
+              const bar = document.createElement("button");
+              bar.type = "button";
+              bar.className =
+                "w-full max-w-[34px] rounded-t bg-[#9E1B20] hover:bg-[#741216] focus:ring-2 focus:ring-[#9E1B20]/40 transition-all cursor-pointer";
+              bar.style.height = `${heightPct}%`;
+              bar.title = `${grpLabel}: ${qtyVal} ${unitLabel}`;
+              const announceBar = () => {
+                if (readoutEl) {
+                  readoutEl.textContent = `${hName} • ${grpLabel}: ${qtyVal} ${unitLabel}`;
+                }
+              };
+              bar.addEventListener("mouseenter", announceBar);
+              bar.addEventListener("click", announceBar);
+
+              const xLabel = document.createElement("span");
+              xLabel.className = "text-[10px] font-semibold text-slate-700 truncate w-full text-center border-t border-slate-200 pt-1";
+              xLabel.textContent = grpLabel;
+
+              colWrap.appendChild(valTag);
+              colWrap.appendChild(bar);
+              colWrap.appendChild(xLabel);
+              plotArea.appendChild(colWrap);
+            });
+
+            const axisCaption = document.createElement("p");
+            axisCaption.className = "text-[10px] text-center font-medium text-slate-400";
+            axisCaption.textContent = "X-Axis: Group No.";
+
+            chartCard.appendChild(plotArea);
+            chartCard.appendChild(axisCaption);
+          }
+
+          container.appendChild(chartCard);
+        });
+      }
+
+      function renderStatisticsPopupWindow() {
+        const popupWindow = document.getElementById("statsPopupWindow");
+        const summaryEl = document.getElementById("popupGroupSummaryList");
+        const chartsEl = document.getElementById("popupHazardChartsContainer");
+        const selectEl = document.getElementById("popupHazardFilterSelect");
+        const readoutEl = document.getElementById("popupSelectedBarReadout");
+
+        if (!popupWindow || popupWindow.classList.contains("hidden")) return;
+
+        syncHazardChemList(appState.chemicals);
+        if (selectEl) {
+          const prevVal = selectEl.value || "ALL";
+          selectEl.innerHTML = '<option value="ALL">All Hazardous Chemicals</option>';
+          hazard_chem.forEach((hName) => {
+            const opt = document.createElement("option");
+            opt.value = hName;
+            opt.textContent = hName;
+            selectEl.appendChild(opt);
+          });
+          if (Array.from(selectEl.options).some((o) => o.value === prevVal)) {
+            selectEl.value = prevVal;
+          }
+        }
+
+        if (summaryEl) {
+          summaryEl.innerHTML = "";
+          if (appState.usageResponses.length === 0) {
+            summaryEl.innerHTML =
+              '<p class="text-xs text-slate-500">No group usage logs submitted yet.</p>';
+          } else {
+            const byGroup = new Map();
+            appState.usageResponses.forEach((resp) => {
+              const grp = resp.groupNo || "Unknown";
+              if (!byGroup.has(grp)) byGroup.set(grp, []);
+              resp.chemicals.forEach((c, idx) => {
+                byGroup.get(grp).push(`${c}: ${resp.amounts[idx] || ""}`);
+              });
+            });
+
+            byGroup.forEach((items, grpName) => {
+              const row = document.createElement("div");
+              row.className = "rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs";
+              row.innerHTML = `
+                <p class="font-bold text-slate-900">${escapeHtml(grpName)}</p>
+                <p class="text-slate-600 mt-0.5">${items.map(escapeHtml).join(" • ")}</p>
+              `;
+              summaryEl.appendChild(row);
+            });
+          }
+        }
+
+        if (chartsEl) {
+          const filterChoice = selectEl ? selectEl.value : "ALL";
+          renderHazardChemCharts(chartsEl, filterChoice, readoutEl);
+        }
+      }
+
+      function openStatsPopupWindow() {
+        const popupWindow = document.getElementById("statsPopupWindow");
+        const backdrop = document.getElementById("statsPopupBackdrop");
+        if (!popupWindow) return;
+        popupWindow.classList.remove("hidden");
+        if (backdrop) backdrop.classList.remove("hidden");
+        renderStatisticsPopupWindow();
+      }
+
+      function closeStatsPopupWindow() {
+        const popupWindow = document.getElementById("statsPopupWindow");
+        const backdrop = document.getElementById("statsPopupBackdrop");
+        if (popupWindow) popupWindow.classList.add("hidden");
+        if (backdrop) backdrop.classList.add("hidden");
+      }
+
+      const openStatsPopupBtn = document.getElementById("openStatsPopupBtn");
+      if (openStatsPopupBtn) {
+        openStatsPopupBtn.addEventListener("click", openStatsPopupWindow);
+      }
+      const openStatsPopupFromChemBtn = document.getElementById("openStatsPopupFromChemBtn");
+      if (openStatsPopupFromChemBtn) {
+        openStatsPopupFromChemBtn.addEventListener("click", openStatsPopupWindow);
+      }
+      const closeStatsPopupBtn = document.getElementById("closeStatsPopupBtn");
+      if (closeStatsPopupBtn) {
+        closeStatsPopupBtn.addEventListener("click", closeStatsPopupWindow);
+      }
+      const statsPopupBackdrop = document.getElementById("statsPopupBackdrop");
+      if (statsPopupBackdrop) {
+        statsPopupBackdrop.addEventListener("click", closeStatsPopupWindow);
+      }
+      const popupHazardFilterSelect = document.getElementById("popupHazardFilterSelect");
+      if (popupHazardFilterSelect) {
+        popupHazardFilterSelect.addEventListener("change", renderStatisticsPopupWindow);
+      }
+
+      function renderCurrentExperimentSection() {
+        const isAdmin = currentUser && currentUser.role === "Lab Manager";
+        document.getElementById("studentCurrentExpView").classList.toggle("hidden", isAdmin);
+        document.getElementById("adminCurrentExpView").classList.toggle("hidden", !isAdmin);
+
+        document.getElementById("currentExpTitleHeading").textContent =
+          appState.currentExperiment.title || "Experiment Overview & Safety Note";
+        document.getElementById("currentExpDescription").textContent =
+          appState.currentExperiment.description || "No active experiment details entered yet.";
+
+        if (!isAdmin) {
+          renderUsageChemicalRows();
+          return;
+        }
+
+        document.getElementById("adminActiveExpTitle").value = appState.currentExperiment.title || "";
+        document.getElementById("adminActiveExpDesc").value = appState.currentExperiment.description || "";
+
+        // 1. Render Hazard Notifications
+        const notifList = document.getElementById("adminHazardNotificationsList");
+        if (notifList) {
+          notifList.innerHTML = "";
+          if (!appState.hazardNotifications || appState.hazardNotifications.length === 0) {
+            notifList.innerHTML =
+              '<p class="text-xs text-slate-500">No hazardous chemical usage notifications at this time.</p>';
+          } else {
+            appState.hazardNotifications.forEach((n) => {
+              const row = document.createElement("div");
+              row.className =
+                "flex flex-wrap items-center justify-between gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-900";
+              row.innerHTML = `
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-red-600 shrink-0"></span>
+                  <span>
+                    <strong>${escapeHtml(n.groupNo)}</strong> used hazardous chemical
+                    <strong>${escapeHtml(n.chemical)}</strong> (<strong>${escapeHtml(n.amountUsed)}</strong>)
+                    in <em>${escapeHtml(n.experimentName)}</em>
+                  </span>
+                </div>
+                <span class="text-[11px] text-red-700 font-medium">${escapeHtml(n.timestamp || "")}</span>
+              `;
+              notifList.appendChild(row);
+            });
+          }
+        }
+
+        // 2. Render Submissions Table with separate hazard_chem column
+        const tbody = document.getElementById("adminResponsesTableBody");
+        tbody.innerHTML = "";
+
+        if (appState.usageResponses.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="4" class="py-5 px-4 text-xs text-slate-500 text-center">No student usage responses recorded yet.</td></tr>';
+        } else {
+          appState.usageResponses.forEach((resp) => {
+            const tr = document.createElement("tr");
+            const allPairs = resp.chemicals
+              .map((c, idx) => {
+                const isHaz = isHazardousChemicalName(c);
+                const dot = isHaz ? '<span class="w-2 h-2 rounded-full bg-red-600 inline-block mr-1"></span>' : "";
+                return `${dot}${escapeHtml(c)}: <strong>${escapeHtml(resp.amounts[idx] || "")}</strong>`;
+              })
+              .join("<br/>");
+
+            const hazardPairsList = resp.chemicals
+              .map((c, idx) => ({ c, amt: resp.amounts[idx] || "" }))
+              .filter((item) => isHazardousChemicalName(item.c));
+
+            const hazardColHtml =
+              hazardPairsList.length > 0
+                ? hazardPairsList
+                    .map(
+                      (h) =>
+                        `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-100 text-red-800 text-xs font-bold mb-1">
+                          <span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>
+                          ${escapeHtml(h.c)}: ${escapeHtml(h.amt)}
+                        </span>`
+                    )
+                    .join("<br/>")
+                : '<span class="text-xs text-slate-400">None</span>';
+
+            tr.innerHTML = `
+              <td class="py-3 px-3 font-semibold text-slate-900 align-top">${escapeHtml(resp.groupNo)}</td>
+              <td class="py-3 px-3 text-slate-700 align-top">${escapeHtml(resp.experimentName)}</td>
+              <td class="py-3 px-3 text-slate-700 align-top leading-relaxed">${allPairs}</td>
+              <td class="py-3 px-3 align-top">${hazardColHtml}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        // 3. Render Side Statistics Window: Group Usage Breakdown
+        const statsGrid = document.getElementById("adminStatsGrid");
+        statsGrid.innerHTML = "";
+
+        if (appState.usageResponses.length === 0) {
+          statsGrid.innerHTML =
+            '<p class="text-xs text-slate-500">No group submissions recorded yet.</p>';
+        } else {
+          const byGroup = new Map();
+          appState.usageResponses.forEach((resp) => {
+            const grp = resp.groupNo || "Unknown";
+            if (!byGroup.has(grp)) byGroup.set(grp, []);
+            resp.chemicals.forEach((c, idx) => {
+              byGroup.get(grp).push(`${c}: ${resp.amounts[idx] || ""}`);
+            });
+          });
+
+          byGroup.forEach((items, grpName) => {
+            const card = document.createElement("div");
+            card.className = "rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1";
+            card.innerHTML = `
+              <p class="text-xs font-bold text-slate-900">${escapeHtml(grpName)}</p>
+              <p class="text-xs text-slate-600 leading-relaxed">${items.map(escapeHtml).join(" • ")}</p>
+            `;
+            statsGrid.appendChild(card);
+          });
+        }
+
+        // 4. Render Side Statistics Window: hazard_chem Charts (X: Group, Y: Quantity)
+        const chartsContainer = document.getElementById("hazardChemChartsContainer");
+        if (chartsContainer) {
+          renderHazardChemCharts(chartsContainer);
+        }
+        renderStatisticsPopupWindow();
+      }
+
+      // =====================================================================
+      // 4. CHEMICALS LOGIC (STUDENT REFERENCE VS ADMIN INVENTORY + SIDE WINDOW)
+      // =====================================================================
+      function classifyDangerType(chem) {
+        const raw = `${chem.type || ""} ${chem.name || ""}`.toLowerCase();
+        if (
+          raw.includes("non-dangerous") ||
+          raw.includes("non dangerous") ||
+          raw.includes("safe") ||
+          raw.includes("harmless")
+        ) {
+          return "Non-Dangerous";
+        }
+        if (
+          raw.includes("dangerous") ||
+          raw.includes("hazard") ||
+          raw.includes("corrosive") ||
+          raw.includes("flammable") ||
+          raw.includes("toxic")
+        ) {
+          return "Dangerous";
+        }
+        return "Non-Dangerous";
+      }
+
+      function buildWikipediaUrl(chem) {
+        const rawUrl = String(chem.wikiUrl || "").trim();
+        if (rawUrl) {
+          return /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+        }
+        const cleanName = String(chem.name || "").trim();
+        return cleanName
+          ? `https://en.wikipedia.org/wiki/${encodeURIComponent(cleanName.replace(/\s+/g, "_"))}`
+          : "";
+      }
+
+      function renderChemicalsSection() {
+        const isAdmin = currentUser && currentUser.role === "Lab Manager";
+        document.getElementById("studentChemicalsEbookView").classList.toggle("hidden", isAdmin);
+        document.getElementById("adminChemicalsInventoryView").classList.toggle("hidden", !isAdmin);
+
+        if (!isAdmin) {
+          renderStudentChemicalCards();
+        } else {
+          syncAdminChemTypeFilterOptions();
+          renderAdminChemicalsTable();
+        }
+      }
+
+      function renderStudentChemicalCards() {
+        const grid = document.getElementById("studentChemicalCardsGrid");
+        const query = (document.getElementById("studentChemSearchInput").value || "").trim().toLowerCase();
+        const dangerFilter = document.getElementById("studentChemDangerFilter").value || "ALL";
+        grid.innerHTML = "";
+
+        const filtered = appState.chemicals.filter((c) => {
+          const dangerLabel = classifyDangerType(c);
+          const matchesDanger = dangerFilter === "ALL" || dangerLabel === dangerFilter;
+          const matchesQuery =
+            !query ||
+            String(c.name || "").toLowerCase().includes(query) ||
+            String(c.type || "").toLowerCase().includes(query) ||
+            String(c.manufacturingProcess || "").toLowerCase().includes(query) ||
+            String(c.industrialApplication || "").toLowerCase().includes(query);
+          return matchesDanger && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<p class="text-xs text-slate-500 py-4 col-span-full">No chemical reference entries available yet.</p>';
+          return;
+        }
+
+        filtered.forEach((chem) => {
+          const dangerLabel = classifyDangerType(chem);
+          const isHazardous = dangerLabel === "Dangerous";
+          const wikiLink = buildWikipediaUrl(chem);
+          const badgeClass = isHazardous
+            ? "bg-red-100 text-red-800 border-red-200"
+            : "bg-emerald-100 text-emerald-800 border-emerald-200";
+
+          const card = document.createElement("div");
+          card.className = "rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2.5";
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  ${isHazardous ? '<span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0" title="Hazardous Chemical (hazard_chem)"></span>' : ""}
+                  <h2 class="text-base font-bold text-slate-900">${escapeHtml(chem.name)}</h2>
+                </div>
+                <p class="text-xs text-slate-600 mt-0.5"><span class="font-semibold">Category:</span> ${escapeHtml(chem.type || dangerLabel)}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass} shrink-0">
+                ${isHazardous ? "Hazardous" : "Non-Dangerous"}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700"><span class="font-semibold">Manufacturing Process:</span> ${escapeHtml(chem.manufacturingProcess || "N/A")}</p>
+            <p class="text-xs text-slate-700"><span class="font-semibold">Industrial Application:</span> ${escapeHtml(chem.industrialApplication || "N/A")}</p>
+            ${
+              wikiLink
+                ? `<div class="pt-1 border-t border-slate-200/70">
+                    <span class="text-[11px] font-semibold text-slate-500">Extra Info: </span>
+                    <a href="${escapeHtml(wikiLink)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#9E1B20] hover:underline">
+                      Wikipedia Reference (${escapeHtml(chem.name)})
+                    </a>
+                  </div>`
+                : ""
+            }
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("studentChemSearchInput").addEventListener("input", renderStudentChemicalCards);
+      document.getElementById("studentChemDangerFilter").addEventListener("change", renderStudentChemicalCards);
+
+      function syncAdminChemTypeFilterOptions() {
+        const selectEl = document.getElementById("adminChemTypeFilter");
+        const prevVal = selectEl.value;
+        const uniqueTypes = Array.from(
+          new Set(appState.chemicals.map((c) => (c.type || "").trim()).filter(Boolean))
+        );
+        selectEl.innerHTML = '<option value="ALL">All Types</option>';
+        uniqueTypes.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = t;
+          selectEl.appendChild(opt);
+        });
+        if (prevVal && Array.from(selectEl.options).some((o) => o.value === prevVal)) {
+          selectEl.value = prevVal;
+        }
+      }
+
+      document.getElementById("adminAddChemicalForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nameEl = document.getElementById("adminChemName");
+        const typeEl = document.getElementById("adminChemType");
+        const amtEl = document.getElementById("adminChemAmount");
+        const unitEl = document.getElementById("adminChemUnit");
+        const threshEl = document.getElementById("adminChemThreshold");
+        const procEl = document.getElementById("adminChemProcess");
+        const appEl = document.getElementById("adminChemApp");
+        const wikiEl = document.getElementById("adminChemWiki");
+        const feedback = document.getElementById("adminChemicalFeedback");
+
+        const nameVal = nameEl.value.trim();
+        const typeVal = typeEl.value.trim() || "Non-Dangerous";
+        const amtVal = parseFloat(amtEl.value);
+        const unitVal = unitEl.value.trim() || "g";
+        const threshVal = parseFloat(threshEl.value);
+
+        if (!nameVal || Number.isNaN(amtVal) || amtVal < 0 || Number.isNaN(threshVal) || threshVal < 0) {
+          feedback.textContent = "Please enter Chemical Name, valid Current Amount, and Minimum Threshold.";
+          feedback.className = "text-xs font-medium text-red-600";
+          feedback.classList.remove("hidden");
+          return;
+        }
+
+        appState.chemicals.push({
+          id: "chem-" + Date.now(),
+          name: nameVal,
+          type: typeVal,
+          currentAmount: amtVal,
+          unit: unitVal,
+          threshold: threshVal,
+          manufacturingProcess: procEl.value.trim(),
+          industrialApplication: appEl.value.trim(),
+          wikiUrl: wikiEl.value.trim()
+        });
+        saveState();
+
+        nameEl.value = "";
+        typeEl.value = "";
+        amtEl.value = "";
+        unitEl.value = "";
+        threshEl.value = "";
+        procEl.value = "";
+        appEl.value = "";
+        wikiEl.value = "";
+
+        feedback.textContent = `Added "${nameVal}" (${typeVal}).`;
+        feedback.className = "text-xs font-medium text-emerald-700";
+        feedback.classList.remove("hidden");
+
+        syncAdminChemTypeFilterOptions();
+        renderAdminChemicalsTable();
+      });
+
+      function renderAdminChemicalsTable() {
+        const filterBtn = document.getElementById("filterBelowThresholdBtn");
+        filterBtn.textContent = showOnlyBelowThreshold
+          ? "Showing Below Threshold"
+          : "Below Threshold Only";
+
+        const searchQuery = (document.getElementById("adminChemSearchInput").value || "").trim().toLowerCase();
+        const typeFilter = document.getElementById("adminChemTypeFilter").value || "ALL";
+
+        const tbody = document.getElementById("adminChemicalsTableBody");
+        const sideTbody = document.getElementById("currentAmountSideTableBody");
+        const outOfStockListEl = document.getElementById("outOfStockChemicalsList");
+
+        tbody.innerHTML = "";
+        if (sideTbody) sideTbody.innerHTML = "";
+        if (outOfStockListEl) outOfStockListEl.innerHTML = "";
+
+        const filtered = appState.chemicals.filter((c) => {
+          const matchesBelow = !showOnlyBelowThreshold || Number(c.currentAmount) < Number(c.threshold);
+          const matchesType =
+            typeFilter === "ALL" || String(c.type || "").toLowerCase() === typeFilter.toLowerCase();
+          const matchesQuery =
+            !searchQuery ||
+            String(c.name || "").toLowerCase().includes(searchQuery) ||
+            String(c.type || "").toLowerCase().includes(searchQuery);
+          return matchesBelow && matchesType && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" class="py-5 px-4 text-xs text-slate-500 text-center">No chemicals match the current criteria.</td></tr>';
+        } else {
+          filtered.forEach((chem) => {
+            const isLow = Number(chem.currentAmount) < Number(chem.threshold);
+            const isHaz = classifyDangerType(chem) === "Dangerous";
+            const tr = document.createElement("tr");
+            tr.className = isLow ? "bg-red-50/40" : "hover:bg-slate-50/70";
+
+            const statusHtml = isLow
+              ? '<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700 border border-red-200">Out of Stock / Low</span>'
+              : '<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">In Stock</span>';
+
+            tr.innerHTML = `
+              <td class="py-3 px-3 font-semibold text-slate-900">
+                <div class="flex items-center gap-1.5">
+                  ${isHaz ? '<span class="w-2 h-2 rounded-full bg-red-600 shrink-0" title="hazard_chem"></span>' : ""}
+                  <span>${escapeHtml(chem.name)}</span>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-slate-700">${escapeHtml(chem.type || "Non-Dangerous")}</td>
+              <td class="py-3 px-3 text-slate-600">${chem.threshold} ${escapeHtml(chem.unit || "")}</td>
+              <td class="py-3 px-3">${statusHtml}</td>
+            `;
+
+            const delTd = document.createElement("td");
+            delTd.className = "py-3 px-3 text-right";
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className =
+              "px-2.5 py-1 rounded-md text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", function () {
+              appState.chemicals = appState.chemicals.filter((item) => item.id !== chem.id);
+              saveState();
+              syncAdminChemTypeFilterOptions();
+              renderAdminChemicalsTable();
+            });
+            delTd.appendChild(delBtn);
+            tr.appendChild(delTd);
+
+            tbody.appendChild(tr);
+          });
+        }
+
+        // Populate Side Window: "Current Amount" Tabular Read & Inline Update Controls
+        if (sideTbody) {
+          if (appState.chemicals.length === 0) {
+            sideTbody.innerHTML =
+              '<tr><td colspan="3" class="py-4 px-3 text-xs text-slate-500 text-center">No chemicals added yet.</td></tr>';
+          } else {
+            appState.chemicals.forEach((chem) => {
+              const isLow = Number(chem.currentAmount) < Number(chem.threshold);
+              const sideTr = document.createElement("tr");
+              sideTr.className = isLow ? "bg-red-50/40" : "";
+
+              sideTr.innerHTML = `
+                <td class="py-2.5 px-2.5 font-semibold text-slate-900">${escapeHtml(chem.name)}</td>
+                <td class="py-2.5 px-2.5 font-bold ${isLow ? "text-red-700" : "text-[#9E1B20]"}">
+                  ${chem.currentAmount} ${escapeHtml(chem.unit || "")}
+                </td>
+              `;
+
+              const actionTd = document.createElement("td");
+              actionTd.className = "py-2.5 px-2.5";
+
+              const wrap = document.createElement("div");
+              wrap.className = "flex items-center gap-1.5";
+
+              const input = document.createElement("input");
+              input.type = "number";
+              input.min = "0";
+              input.step = "any";
+              input.value = String(chem.currentAmount);
+              input.className =
+                "w-20 rounded border border-slate-300 px-2 py-1 text-xs text-slate-900 focus:border-[#9E1B20] outline-none";
+
+              const updateBtn = document.createElement("button");
+              updateBtn.type = "button";
+              updateBtn.className =
+                "px-2.5 py-1 rounded bg-[#9E1B20] hover:bg-[#821519] text-white text-[11px] font-semibold transition cursor-pointer";
+              updateBtn.textContent = "Update";
+              updateBtn.addEventListener("click", function () {
+                const nextVal = parseFloat(input.value);
+                if (Number.isNaN(nextVal) || nextVal < 0) return;
+                chem.currentAmount = nextVal;
+                saveState();
+                renderAdminChemicalsTable();
+              });
+
+              wrap.appendChild(input);
+              wrap.appendChild(updateBtn);
+              actionTd.appendChild(wrap);
+              sideTr.appendChild(actionTd);
+              sideTbody.appendChild(sideTr);
+            });
+          }
+        }
+
+        // Populate "Out of Stock Chemicals" List (chemicals where currentAmount < threshold)
+        if (outOfStockListEl) {
+          const outOfStockItems = appState.chemicals.filter(
+            (c) => Number(c.currentAmount) < Number(c.threshold)
+          );
+          if (outOfStockItems.length === 0) {
+            outOfStockListEl.innerHTML =
+              '<p class="text-xs text-slate-500">All chemicals are currently at or above threshold.</p>';
+          } else {
+            outOfStockItems.forEach((chem) => {
+              const row = document.createElement("div");
+              row.className =
+                "flex items-center justify-between gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs";
+              row.innerHTML = `
+                <span class="font-bold text-red-900">${escapeHtml(chem.name)}</span>
+                <span class="font-semibold text-red-700">
+                  ${chem.currentAmount} / ${chem.threshold} ${escapeHtml(chem.unit || "")}
+                </span>
+              `;
+              outOfStockListEl.appendChild(row);
+            });
+          }
+        }
+      }
+
+      function renderStudentChemicalCards() {
+        const grid = document.getElementById("studentChemicalCardsGrid");
+        const query = (document.getElementById("studentChemSearchInput").value || "").trim().toLowerCase();
+        const dangerFilter = document.getElementById("studentChemDangerFilter").value || "ALL";
+        grid.innerHTML = "";
+
+        const filtered = appState.chemicals.filter((c) => {
+          const dangerLabel = classifyDangerType(c);
+          const matchesDanger = dangerFilter === "ALL" || dangerLabel === dangerFilter;
+          const matchesQuery =
+            !query ||
+            String(c.name || "").toLowerCase().includes(query) ||
+            String(c.type || "").toLowerCase().includes(query) ||
+            String(c.manufacturingProcess || "").toLowerCase().includes(query) ||
+            String(c.industrialApplication || "").toLowerCase().includes(query);
+          return matchesDanger && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<p class="text-xs text-slate-500 py-4 col-span-full">No chemical reference entries available.</p>';
+          return;
+        }
+
+        filtered.forEach((chem) => {
+          const dangerLabel = classifyDangerType(chem);
+          const badgeClass =
+            dangerLabel === "Dangerous"
+              ? "bg-red-100 text-red-800 border-red-200"
+              : "bg-emerald-100 text-emerald-800 border-emerald-200";
+
+          const card = document.createElement("div");
+          card.className = "rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2.5";
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">${escapeHtml(chem.name)}</h2>
+                <p class="text-xs text-slate-500">Type: ${escapeHtml(chem.type || dangerLabel)}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass} shrink-0">
+                ${escapeHtml(dangerLabel)}
+              </span>
+            </div>
+            <p class="text-xs text-slate-700"><span class="font-semibold">Manufacturing Process:</span> ${escapeHtml(chem.manufacturingProcess || "N/A")}</p>
+            <p class="text-xs text-slate-700"><span class="font-semibold">Industrial Application:</span> ${escapeHtml(chem.industrialApplication || "N/A")}</p>
+            ${
+              chem.wikiUrl
+                ? `<a href="${escapeHtml(chem.wikiUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-[#9E1B20] hover:underline pt-1">Reference Link</a>`
+                : ""
+            }
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("studentChemSearchInput").addEventListener("input", renderStudentChemicalCards);
+      document.getElementById("studentChemDangerFilter").addEventListener("change", renderStudentChemicalCards);
+
+      function syncAdminChemTypeFilterOptions() {
+        const selectEl = document.getElementById("adminChemTypeFilter");
+        const prevVal = selectEl.value;
+        const uniqueTypes = Array.from(
+          new Set(appState.chemicals.map((c) => (c.type || "").trim()).filter(Boolean))
+        );
+        selectEl.innerHTML = '<option value="ALL">All Types</option>';
+        uniqueTypes.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = t;
+          selectEl.appendChild(opt);
+        });
+        if (prevVal && Array.from(selectEl.options).some((o) => o.value === prevVal)) {
+          selectEl.value = prevVal;
+        }
+      }
+
+      document.getElementById("adminAddChemicalForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nameEl = document.getElementById("adminChemName");
+        const typeEl = document.getElementById("adminChemType");
+        const amtEl = document.getElementById("adminChemAmount");
+        const unitEl = document.getElementById("adminChemUnit");
+        const threshEl = document.getElementById("adminChemThreshold");
+        const procEl = document.getElementById("adminChemProcess");
+        const appEl = document.getElementById("adminChemApp");
+        const wikiEl = document.getElementById("adminChemWiki");
+        const feedback = document.getElementById("adminChemicalFeedback");
+
+        const nameVal = nameEl.value.trim();
+        const typeVal = typeEl.value.trim() || "Non-Dangerous";
+        const amtVal = parseFloat(amtEl.value);
+        const unitVal = unitEl.value.trim() || "g";
+        const threshVal = parseFloat(threshEl.value);
+
+        if (!nameVal || Number.isNaN(amtVal) || amtVal < 0 || Number.isNaN(threshVal) || threshVal < 0) {
+          feedback.textContent = "Please enter Chemical Name, valid Current Amount, and Minimum Threshold.";
+          feedback.className = "text-xs font-medium text-red-600";
+          feedback.classList.remove("hidden");
+          return;
+        }
+
+        appState.chemicals.push({
+          id: "chem-" + Date.now(),
+          name: nameVal,
+          type: typeVal,
+          currentAmount: amtVal,
+          unit: unitVal,
+          threshold: threshVal,
+          manufacturingProcess: procEl.value.trim(),
+          industrialApplication: appEl.value.trim(),
+          wikiUrl: wikiEl.value.trim()
+        });
+        saveState();
+
+        nameEl.value = "";
+        typeEl.value = "";
+        amtEl.value = "";
+        unitEl.value = "";
+        threshEl.value = "";
+        procEl.value = "";
+        appEl.value = "";
+        wikiEl.value = "";
+
+        feedback.textContent = `Added "${nameVal}" (${typeVal}).`;
+        feedback.className = "text-xs font-medium text-emerald-700";
+        feedback.classList.remove("hidden");
+
+        syncAdminChemTypeFilterOptions();
+        renderAdminChemicalsTable();
+      });
+
+      function renderAdminChemicalsTable() {
+        const filterBtn = document.getElementById("filterBelowThresholdBtn");
+        filterBtn.textContent = showOnlyBelowThreshold
+          ? "Showing Below Threshold (Show All)"
+          : "Show Below Threshold Only";
+
+        const searchQuery = (document.getElementById("adminChemSearchInput").value || "").trim().toLowerCase();
+        const typeFilter = document.getElementById("adminChemTypeFilter").value || "ALL";
+
+        const tbody = document.getElementById("adminChemicalsTableBody");
+        const statsContainer = document.getElementById("adminChemicalPresenceStats");
+        tbody.innerHTML = "";
+        statsContainer.innerHTML = "";
+
+        const filtered = appState.chemicals.filter((c) => {
+          const matchesBelow = !showOnlyBelowThreshold || Number(c.currentAmount) < Number(c.threshold);
+          const matchesType =
+            typeFilter === "ALL" || String(c.type || "").toLowerCase() === typeFilter.toLowerCase();
+          const matchesQuery =
+            !searchQuery ||
+            String(c.name || "").toLowerCase().includes(searchQuery) ||
+            String(c.type || "").toLowerCase().includes(searchQuery);
+          return matchesBelow && matchesType && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="7" class="py-5 px-4 text-xs text-slate-500 text-center">No chemicals match the current criteria.</td></tr>';
+          statsContainer.innerHTML =
+            '<p class="text-xs text-slate-500 col-span-full">No chemical presence statistics to display.</p>';
+          return;
+        }
+
+        filtered.forEach((chem) => {
+          const isLow = Number(chem.currentAmount) < Number(chem.threshold);
+          const tr = document.createElement("tr");
+          tr.className = isLow ? "bg-red-50/40" : "hover:bg-slate-50/70";
+
+          const statusHtml = isLow
+            ? '<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">Low Amount</span>'
+            : '<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Normal</span>';
+
+          tr.innerHTML = `
+            <td class="py-3 px-3.5 font-semibold text-slate-900">${escapeHtml(chem.name)}</td>
+            <td class="py-3 px-3.5 text-slate-700">${escapeHtml(chem.type || "Non-Dangerous")}</td>
+            <td class="py-3 px-3.5 font-medium text-slate-800">${chem.currentAmount} ${escapeHtml(chem.unit || "")}</td>
+            <td class="py-3 px-3.5 text-slate-600">${chem.threshold} ${escapeHtml(chem.unit || "")}</td>
+            <td class="py-3 px-3.5">${statusHtml}</td>
+          `;
+
+          const updateTd = document.createElement("td");
+          updateTd.className = "py-3 px-3.5";
+
+          const controlsWrap = document.createElement("div");
+          controlsWrap.className = "flex items-center gap-2";
+
+          const numInput = document.createElement("input");
+          numInput.type = "number";
+          numInput.min = "0";
+          numInput.step = "any";
+          numInput.value = String(chem.currentAmount);
+          numInput.className =
+            "w-24 rounded-md border border-slate-300 px-2.5 py-1 text-sm text-slate-900 focus:border-[#9E1B20] outline-none";
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className =
+            "px-3 py-1 rounded-md bg-[#9E1B20] hover:bg-[#821519] text-white text-xs font-semibold transition cursor-pointer";
+          saveBtn.textContent = "Update";
+          saveBtn.addEventListener("click", function () {
+            const nextVal = parseFloat(numInput.value);
+            if (Number.isNaN(nextVal) || nextVal < 0) return;
+            chem.currentAmount = nextVal;
+            saveState();
+            renderAdminChemicalsTable();
+          });
+
+          controlsWrap.appendChild(numInput);
+          controlsWrap.appendChild(saveBtn);
+          updateTd.appendChild(controlsWrap);
+          tr.appendChild(updateTd);
+
+          const delTd = document.createElement("td");
+          delTd.className = "py-3 px-3.5 text-right";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className =
+            "px-3 py-1 rounded-md text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", function () {
+            appState.chemicals = appState.chemicals.filter((item) => item.id !== chem.id);
+            saveState();
+            syncAdminChemTypeFilterOptions();
+            renderAdminChemicalsTable();
+          });
+          delTd.appendChild(delBtn);
+          tr.appendChild(delTd);
+
+          tbody.appendChild(tr);
+
+          const statCard = document.createElement("div");
+          statCard.className = "rounded-lg border border-slate-200 bg-slate-50/60 p-3.5 space-y-1";
+          statCard.innerHTML = `
+            <p class="text-sm font-bold text-slate-900">${escapeHtml(chem.name)}</p>
+            <p class="text-xs text-slate-600">Type: <span class="font-semibold">${escapeHtml(chem.type || "Non-Dangerous")}</span></p>
+            <p class="text-xs font-bold text-[#9E1B20]">Present in Lab: ${chem.currentAmount} ${escapeHtml(chem.unit || "")}</p>
+            <p class="text-[11px] text-slate-500">Threshold: ${chem.threshold} ${escapeHtml(chem.unit || "")}</p>
+          `;
+          statsContainer.appendChild(statCard);
+        });
+      }
+
+      document.getElementById("adminChemSearchInput").addEventListener("input", renderAdminChemicalsTable);
+      document.getElementById("adminChemTypeFilter").addEventListener("change", renderAdminChemicalsTable);
+      document.getElementById("filterBelowThresholdBtn").addEventListener("click", function () {
+        showOnlyBelowThreshold = !showOnlyBelowThreshold;
+        renderAdminChemicalsTable();
+      });
+
+      // =====================================================================
+      // 5. READING MATERIAL & PDF UPLOAD/DOWNLOAD LOGIC
+      // =====================================================================
+      function triggerDocumentDownload(doc) {
+        try {
+          if (doc.fileDataUrl) {
+            const link = document.createElement("a");
+            link.href = doc.fileDataUrl;
+            link.download = doc.fileName || "reading-document";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            return;
+          }
+          const fileBody = `${doc.title}\n${"=".repeat(doc.title.length)}\n\n${doc.summary}\n`;
+          const blob = new Blob([fileBody], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = doc.fileName || "reading-material.txt";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          // Ignore download errors
+        }
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("File read failed"));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderExperimentsSection() {
+        const isAdmin = currentUser && currentUser.role === "Lab Manager";
+        const addBox = document.getElementById("adminExperimentAddBox");
+        if (addBox) addBox.classList.toggle("hidden", !isAdmin);
+
+        const listEl = document.getElementById("experimentsListContainer");
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        if (appState.experiments.length === 0) {
+          listEl.innerHTML =
+            '<div class="rounded-xl bg-white border border-slate-200 p-5 text-xs text-slate-500">No laboratory experiment protocols published yet.</div>';
+          return;
+        }
+
+        appState.experiments.forEach((exp) => {
+          const card = document.createElement("div");
+          card.className = "rounded-xl bg-white border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4";
+
+          const headerDiv = document.createElement("div");
+          headerDiv.className = "flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3";
+          headerDiv.innerHTML = `
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(exp.title)}</h3>
+              ${exp.createdAt ? `<p class="text-[11px] text-slate-400">Published: ${escapeHtml(exp.createdAt)}</p>` : ""}
+            </div>
+          `;
+
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "flex items-center gap-2";
+
+          if (exp.pdfDataUrl) {
+            const pdfBtn = document.createElement("button");
+            pdfBtn.type = "button";
+            pdfBtn.className =
+              "px-3.5 py-1.5 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-xs font-semibold transition cursor-pointer";
+            pdfBtn.textContent = `Download PDF (${exp.pdfFileName || "manual.pdf"})`;
+            pdfBtn.addEventListener("click", function () {
+              triggerDocumentDownload({
+                title: exp.title,
+                fileName: exp.pdfFileName || "experiment-manual.pdf",
+                fileDataUrl: exp.pdfDataUrl
+              });
+            });
+            actionsDiv.appendChild(pdfBtn);
+          }
+
+          if (isAdmin) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className =
+              "px-3 py-1.5 rounded-lg text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer";
+            delBtn.textContent = "Delete";
+            delBtn.addEventListener("click", function () {
+              appState.experiments = appState.experiments.filter((item) => item.id !== exp.id);
+              saveState();
+              renderExperimentsSection();
+            });
+            actionsDiv.appendChild(delBtn);
+          }
+
+          headerDiv.appendChild(actionsDiv);
+
+          const gridDiv = document.createElement("div");
+          gridDiv.className = "grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs";
+          gridDiv.innerHTML = `
+            <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
+              <p class="font-bold uppercase tracking-wider text-[#9E1B20]">1. Aim</p>
+              <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(exp.aim || "")}</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
+              <p class="font-bold uppercase tracking-wider text-[#9E1B20]">2. Chemicals Required</p>
+              <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(exp.chemicalsRequired || "")}</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
+              <p class="font-bold uppercase tracking-wider text-[#9E1B20]">3. Procedure</p>
+              <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(exp.procedure || "")}</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
+              <p class="font-bold uppercase tracking-wider text-[#9E1B20]">4. Calculations</p>
+              <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(exp.calculations || "")}</p>
+            </div>
+          `;
+
+          card.appendChild(headerDiv);
+          card.appendChild(gridDiv);
+          listEl.appendChild(card);
+        });
+      }
+
+      document.getElementById("adminAddReadingForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const titleEl = document.getElementById("adminDocTitle");
+        const docFileEl = document.getElementById("adminDocFileUpload");
+        const pdfFileEl = document.getElementById("adminDocPdfUpload");
+        const summaryEl = document.getElementById("adminDocSummary");
+        const feedbackEl = document.getElementById("adminReadingFeedback");
+
+        const titleVal = titleEl.value.trim();
+        const summaryVal = summaryEl.value.trim();
+        if (!titleVal) {
+          if (feedbackEl) {
+            feedbackEl.textContent = "Please enter a document title.";
+            feedbackEl.className = "text-xs font-medium text-red-600";
+            feedbackEl.classList.remove("hidden");
+          }
+          return;
+        }
+
+        const pdfFile = pdfFileEl && pdfFileEl.files && pdfFileEl.files[0] ? pdfFileEl.files[0] : null;
+        const docFile = docFileEl && docFileEl.files && docFileEl.files[0] ? docFileEl.files[0] : null;
+        const chosenFile = pdfFile || docFile;
+
+        let fileName = chosenFile ? chosenFile.name : "";
+        let fileDataUrl = "";
+        if (chosenFile) {
+          try {
+            fileDataUrl = await readFileAsDataUrl(chosenFile);
+          } catch (err) {
+            fileDataUrl = "";
+          }
+        }
+
+        appState.readingMaterials.push({
+          id: "doc-" + Date.now(),
+          title: titleVal,
+          summary: summaryVal,
+          fileName,
+          fileDataUrl,
+          isPdf: Boolean(pdfFile || (fileName && fileName.toLowerCase().endsWith(".pdf")))
+        });
+        saveState();
+
+        titleEl.value = "";
+        if (docFileEl) docFileEl.value = "";
+        if (pdfFileEl) pdfFileEl.value = "";
+        summaryEl.value = "";
+
+        if (feedbackEl) {
+          feedbackEl.textContent = `Added "${titleVal}".`;
+          feedbackEl.className = "text-xs font-medium text-emerald-700";
+          feedbackEl.classList.remove("hidden");
+        }
+
+        renderReadingMaterials();
+      });
+
+      function renderReadingMaterials() {
+        const listEl = document.getElementById("readingMaterialsList");
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        if (appState.readingMaterials.length === 0) {
+          listEl.innerHTML =
+            '<p class="text-xs text-slate-500 py-3 col-span-full">No reading materials uploaded yet.</p>';
+          return;
+        }
+
+        appState.readingMaterials.forEach((doc) => {
+          const card = document.createElement("div");
+          card.className = "rounded-xl border border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between gap-3";
+          card.innerHTML = `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(doc.title)}</h3>
+                ${doc.isPdf ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">PDF</span>' : ""}
+              </div>
+              ${doc.summary ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(doc.summary)}</p>` : ""}
+              ${doc.fileName ? `<p class="text-[11px] font-medium text-slate-500">File: ${escapeHtml(doc.fileName)}</p>` : ""}
+            </div>
+          `;
+
+          const dlBtn = document.createElement("button");
+          dlBtn.type = "button";
+          dlBtn.className =
+            "self-start px-3.5 py-1.5 rounded-lg bg-[#9E1B20] hover:bg-[#821519] text-white text-xs font-semibold transition cursor-pointer";
+          dlBtn.textContent = doc.isPdf ? "Download PDF" : "Download Material";
+          dlBtn.addEventListener("click", function () {
+            triggerDocumentDownload(doc);
+          });
+          card.appendChild(dlBtn);
+          listEl.appendChild(card);
+        });
+      }
+
+      // =====================================================================
+      // 6. INSTRUCTOR DETAILS LOGIC
+      // =====================================================================
+      function renderInstructors() {
+        const grid = document.getElementById("instructorsCardsGrid");
+        grid.innerHTML = "";
+
+        if (appState.instructors.length === 0) {
+          grid.innerHTML =
+            '<p class="text-xs text-slate-500 py-3 col-span-full">No instructor details added yet.</p>';
+          return;
+        }
+
+        const isAdmin = currentUser && currentUser.role === "Lab Manager";
+        appState.instructors.forEach((inst) => {
+          const card = document.createElement("div");
+          card.className = "rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-1.5";
+          card.innerHTML = `
+            <h3 class="text-sm font-bold text-slate-900">${escapeHtml(inst.name)}</h3>
+            <p class="text-xs font-medium text-[#9E1B20]">${escapeHtml(inst.designation || "Instructor")}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(inst.email)}</p>
+          `;
+          if (isAdmin) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className =
+              "mt-2 px-2.5 py-1 rounded text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer";
+            delBtn.textContent = "Remove";
+            delBtn.addEventListener("click", function () {
+              appState.instructors = appState.instructors.filter((item) => item.id !== inst.id);
+              saveState();
+              renderInstructors();
+            });
+            card.appendChild(delBtn);
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("adminAddInstructorForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nameEl = document.getElementById("adminInstName");
+        const desigEl = document.getElementById("adminInstDesignation");
+        const emailEl = document.getElementById("adminInstEmail");
+
+        const nameVal = nameEl.value.trim();
+        const desigVal = desigEl.value.trim();
+        const emailVal = emailEl.value.trim();
+        if (!nameVal || !emailVal) return;
+
+        appState.instructors.push({
+          id: "inst-" + Date.now(),
+          name: nameVal,
+          designation: desigVal || "Lab Instructor",
+          email: emailVal
+        });
+        saveState();
+
+        nameEl.value = "";
+        desigEl.value = "";
+        emailEl.value = "";
+        renderInstructors();
+      });
+
+      // =====================================================================
+      // 7. LOGIN & SIGN OUT HANDLERS
+      // =====================================================================
+      // Converts the user returned by Flask into the object the workspace expects
+      function userFromServer(data) {
+        return {
+          name: data.full_name,
+          entryNo: data.role === "ATTENDEE" ? data.user_id : "",
+          email: data.email,
+          role: data.role === "MANAGER" ? "Lab Manager" : "Lab Attendee"
+        };
+      }
+
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        clearError();
+
+        const trimmedEmail = emailInput.value.trim().toLowerCase();
+
+        if (!EMAIL_REGEX.test(trimmedEmail)) {
+          showError(
+            isManagerMode
+              ? "Please enter a valid email ID."
+              : "Please enter a valid institute e-mail address."
+          );
+          return;
+        }
+
+        const rememberBox = document.getElementById("rememberMe");
+        const remember = !!(rememberBox && rememberBox.checked);
+        let payload;
+
+        if (isManagerMode) {
+          const trimmedAdminName = adminNameInput.value.trim();
+          const accessCode = accessCodeInput.value;
+
+          if (trimmedAdminName.length < 2) {
+            showError("Please enter your name (at least 2 characters).");
+            return;
+          }
+          if (!accessCode) {
+            showError("Please enter your instructor / lab manager access code.");
+            return;
+          }
+
+          payload = {
+            mode: "MANAGER",
+            full_name: trimmedAdminName,
+            email: trimmedEmail,
+            access_code: accessCode,
+            remember: remember
+          };
+        } else {
+          const trimmedEntryNo = entryNoInput.value.trim();
+          const trimmedPassword = passwordInput.value;
+
+          if (!trimmedEntryNo) {
+            showError("Please enter your Entry No.");
+            return;
+          }
+          if (!trimmedPassword) {
+            showError("Please enter your password.");
+            return;
+          }
+
+          payload = {
+            mode: "ATTENDEE",
+            entry_number: trimmedEntryNo,
+            email: trimmedEmail,
+            password: trimmedPassword,
+            remember: remember
+          };
+        }
+
+        // The real check happens on the server, against the database
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (!data.ok) {
+            showError(data.error || "Login failed. Please try again.");
+            return;
+          }
+          enterWorkspace(userFromServer(data));
+        } catch (err) {
+          showError("Cannot reach the server. Make sure the Flask app is running.");
+        }
+      });
+
+      workspaceSignOutBtn.addEventListener("click", function () {
+        fetch("/api/logout", { method: "POST" }).catch(function () {});
+        currentUser = null;
+        passwordInput.value = "";
+        accessCodeInput.value = "";
+        clearError();
+        closeMobileDrawer();
+        workspaceScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      });
+
+      updateModeUI();
+
+      // If the server still has a logged-in session (e.g. after a refresh), skip the login screen
+      fetch("/api/me")
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d.ok) enterWorkspace(userFromServer(d)); })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

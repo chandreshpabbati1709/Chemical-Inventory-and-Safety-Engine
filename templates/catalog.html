@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Lab - Catalog and tools</title>
+<style>
+  :root { --paper:#f7f6f3; --panel:#fff; --ink:#1c2428; --muted:#5f6c72; --line:#d9dedf; --brand:#9e1b20;
+          --general:#2c7a5b; --dangerous:#c27400; --hazardous:#b3261e; --focus:#1d5fd1; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 24px; background:var(--brand); color:#fff; }
+  header h1 { margin:0; font-size:1.15rem; }
+  header a { color:#fff; margin-left:14px; }
+  h2 { margin:0 0 6px; font-size:1.05rem; }
+  p.hint { margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+  input,select,button { font:inherit; padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  button { cursor:pointer; font-weight:600; }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+  :is(input,select,button):focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  main { max-width:1100px; margin:24px auto; padding:0 24px; display:grid; gap:24px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:20px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  .row input { flex:1 1 140px; min-width:0; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; }
+  .tag { display:inline-block; padding:1px 9px; border-radius:99px; font-size:.78rem; font-weight:650; color:#fff; }
+  .tag.GENERAL{background:var(--general)} .tag.DANGEROUS{background:var(--dangerous)} .tag.HAZARDOUS{background:var(--hazardous)}
+  .msg { margin:10px 0 0; padding:10px 12px; border-radius:6px; font-weight:600; }
+  .ok{background:#e3f2ea;color:#17513a} .bad{background:#fbe4e2;color:#7d1913} .warn{background:#fdf0d9;color:#6d4300}
+  .chip { display:inline-flex; gap:6px; align-items:center; background:#eef1f2; border-radius:99px; padding:3px 6px 3px 12px; margin:3px 6px 3px 0; }
+  .chip button { padding:0 8px; border:none; background:transparent; font-size:1.1rem; line-height:1.4; }
+  .suggest { list-style:none; margin:6px 0 0; padding:0; border:1px solid var(--line); border-radius:6px; }
+  .suggest li { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .suggest li:last-child { border-bottom:none; }
+  .empty { color:var(--muted); }
+  .shelf { margin:6px 0; } .shelf b { color:var(--brand); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Catalog and safety tools</h1>
+  <div><span id="who"></span><a href="/scan">Scan page</a><a href="/">Portal</a></div>
+</header>
+
+<main>
+  <!-- 1. Trie: autocomplete search -->
+  <section aria-labelledby="s1">
+    <h2 id="s1">Search chemicals <small class="empty">(Trie: prefix autocomplete)</small></h2>
+    <p class="hint">Type the start of a name or barcode, such as <b>sod</b>, <b>acid</b> or <b>SOLV</b>. Words inside names match too.</p>
+    <input id="q" type="search" placeholder="Start typing..." aria-label="Search chemicals" autocomplete="off" style="width:100%">
+    <ul id="suggest" class="suggest" hidden></ul>
+    <p id="q-empty" class="empty" hidden>No chemical starts with that.</p>
+  </section>
+
+  <!-- 2. Graph: incompatibility checker -->
+  <section aria-labelledby="s2">
+    <h2 id="s2">Experiment safety check <small class="empty">(Graph: incompatible pairs)</small></h2>
+    <p class="hint">Use the search above and press <b>Add</b> on each chemical you plan to use together, then check them.</p>
+    <div id="chips"><span class="empty">No chemicals chosen yet.</span></div>
+    <div class="row"><button id="check" class="primary">Check compatibility</button><button id="clear">Clear</button></div>
+    <div id="compat-out" aria-live="polite"></div>
+  </section>
+
+  <!-- 3. AVL tree: sorted catalog + range -->
+  <section aria-labelledby="s3">
+    <h2 id="s3">Catalog <small class="empty">(AVL tree: sorted order and range query)</small></h2>
+    <div class="row">
+      <label for="sort">Sort by</label>
+      <select id="sort"><option value="name">Name (A to Z)</option><option value="stock">Amount left (low to high)</option></select>
+      <label for="min">Amount between</label>
+      <input id="min" type="number" step="any" min="0" placeholder="min" style="max-width:110px">
+      <input id="max" type="number" step="any" min="0" placeholder="max" style="max-width:110px">
+      <button id="apply" class="primary">Apply</button><button id="reset">Reset</button>
+    </div>
+    <p class="hint" id="cat-note"></p>
+    <div class="table-wrap">
+      <table><thead><tr><th>Barcode</th><th>Name</th><th>Hazard</th><th>Left</th><th>% full</th><th>Location</th></tr></thead>
+      <tbody id="cat"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 4. Hash aggregation: readiness (manager) -->
+  <section id="ready" aria-labelledby="s4" hidden>
+    <h2 id="s4">Lab readiness check <small class="empty">(hash map aggregation, managers)</small></h2>
+    <p class="hint">Enter the amount ONE group needs of each chemical, and how many groups are in the lab session.</p>
+    <div class="row"><label for="groups">Number of groups</label><input id="groups" type="number" min="1" step="1" value="15" style="max-width:120px"></div>
+    <div id="recipe"></div>
+    <div class="row"><button id="add-row">Add chemical</button><button id="run" class="primary">Check readiness</button></div>
+    <div id="ready-out" aria-live="polite"></div>
+  </section>
+
+  <!-- Graph colouring: shelves (manager) -->
+  <section id="shelves" aria-labelledby="s5" hidden>
+    <h2 id="s5">Safe storage shelves <small class="empty">(Graph colouring, managers)</small></h2>
+    <p class="hint">Chemicals on the same shelf group have no known conflict with each other.</p>
+    <div id="shelf-out"></div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let chosen = new Map();               // barcode -> name
+
+async function api(url, body) {
+  const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  try {
+    const res = await fetch(url, opts);
+    let data = {}; try { data = await res.json(); } catch (e) {}
+    if (res.status === 401) location.href = "/";
+    return { ok: res.ok && data.ok !== false, data };
+  } catch (e) { return { ok: false, data: { error: "Cannot reach the server." } }; }
+}
+const tag = (h) => `<span class="tag ${esc(h)}">${esc(h)}</span>`;
+
+/* ---- 1. search (Trie) ---- */
+let timer = null;
+$("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(doSearch, 150); });
+async function doSearch() {
+  const q = $("#q").value.trim();
+  const list = $("#suggest");
+  if (!q) { list.hidden = true; $("#q-empty").hidden = true; return; }
+  const r = await api("/api/search?prefix=" + encodeURIComponent(q));
+  if (!r.ok) return;
+  const rows = r.data.results;
+  $("#q-empty").hidden = rows.length > 0;
+  list.hidden = rows.length === 0;
+  list.innerHTML = rows.map((c) => `<li><span><b>${esc(c.name)}</b> <small class="empty">${esc(c.barcode_id)}</small> ${tag(c.hazard)}
+    <small class="empty">${c.current_weight} ${esc(c.unit)} (${c.percent}%)</small></span>
+    <button data-b="${esc(c.barcode_id)}" data-n="${esc(c.name)}">Add</button></li>`).join("");
+  list.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    chosen.set(b.dataset.b, b.dataset.n); drawChips();
+  }));
+}
+
+/* ---- 2. compatibility (Graph) ---- */
+function drawChips() {
+  $("#chips").innerHTML = chosen.size
+    ? [...chosen].map(([b, n]) => `<span class="chip">${esc(n)} <small>${esc(b)}</small><button data-b="${esc(b)}" aria-label="Remove ${esc(n)}">&times;</button></span>`).join("")
+    : `<span class="empty">No chemicals chosen yet.</span>`;
+  $("#chips").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { chosen.delete(b.dataset.b); drawChips(); }));
+}
+$("#clear").addEventListener("click", () => { chosen.clear(); drawChips(); $("#compat-out").innerHTML = ""; });
+$("#check").addEventListener("click", async () => {
+  if (chosen.size < 2) { $("#compat-out").innerHTML = `<p class="msg warn">Choose at least two chemicals.</p>`; return; }
+  const r = await api("/api/compat", { barcodes: [...chosen.keys()] });
+  if (!r.ok) { $("#compat-out").innerHTML = `<p class="msg bad">${esc(r.data.error || "Check failed.")}</p>`; return; }
+  $("#compat-out").innerHTML = r.data.safe
+    ? `<p class="msg ok">No known conflicts between these chemicals.</p>`
+    : r.data.conflicts.map((c) => `<p class="msg bad">${esc(c.a_name)} + ${esc(c.b_name)}: ${esc(c.reason)}</p>`).join("");
+});
+
+/* ---- 3. catalog (AVL) ---- */
+async function loadCatalog() {
+  const params = new URLSearchParams({ sort: $("#sort").value });
+  if ($("#min").value !== "") params.set("min", $("#min").value);
+  if ($("#max").value !== "") params.set("max", $("#max").value);
+  const r = await api("/api/catalog?" + params);
+  if (!r.ok) { $("#cat").innerHTML = ""; $("#cat-note").textContent = r.data.error || "Could not load."; return; }
+  const ranged = params.has("min") || params.has("max");
+  $("#cat-note").textContent = `${r.data.chemicals.length} chemicals` + (ranged ? " in that range, lowest amount first." : ($("#sort").value === "stock" ? ", lowest amount first." : ", A to Z."));
+  $("#cat").innerHTML = r.data.chemicals.length ? r.data.chemicals.map((c) => `<tr><td>${esc(c.barcode_id)}</td><td>${esc(c.name)}</td><td>${tag(c.hazard)}</td>
+    <td>${c.current_weight} ${esc(c.unit)}</td><td>${c.percent}%</td><td>${esc(c.location || "")}</td></tr>`).join("")
+    : `<tr><td colspan="6" class="empty">Nothing in that range.</td></tr>`;
+}
+$("#apply").addEventListener("click", loadCatalog);
+$("#sort").addEventListener("change", loadCatalog);
+$("#reset").addEventListener("click", () => { $("#min").value = ""; $("#max").value = ""; $("#sort").value = "name"; loadCatalog(); });
+
+/* ---- 4. readiness + shelves (manager only) ---- */
+function addRow(barcode = "", amount = "") {
+  const d = document.createElement("div"); d.className = "row";
+  d.innerHTML = `<input class="rb" placeholder="Barcode, e.g. ACID002" aria-label="Barcode" value="${esc(barcode)}">
+    <input class="ra" type="number" min="0" step="any" placeholder="Amount per group" aria-label="Amount per group" value="${esc(amount)}">
+    <button type="button" aria-label="Remove row">&times;</button>`;
+  d.querySelector("button").addEventListener("click", () => d.remove());
+  $("#recipe").appendChild(d);
+}
+$("#add-row").addEventListener("click", () => addRow());
+$("#run").addEventListener("click", async () => {
+  const recipe = [...document.querySelectorAll("#recipe .row")].map((d) => ({ barcode: d.querySelector(".rb").value, amount: d.querySelector(".ra").value }))
+    .filter((x) => x.barcode.trim() || x.amount !== "");
+  const r = await api("/api/readiness", { groups: $("#groups").value, recipe });
+  const out = $("#ready-out");
+  if (!r.ok) { out.innerHTML = `<p class="msg bad">${esc(r.data.error || "Check failed.")}</p>`; return; }
+  const d = r.data;
+  let html = d.ready ? `<p class="msg ok">Ready: the lab has enough for all ${d.groups} groups.</p>`
+                     : `<p class="msg bad">Not ready for ${d.groups} groups.</p>`;
+  html += `<div class="table-wrap"><table><thead><tr><th>Chemical</th><th>Needed</th><th>Available</th><th>Short by</th></tr></thead><tbody>` +
+    d.lines.map((l) => `<tr><td>${esc(l.name)} <small class="empty">${esc(l.barcode_id)}</small></td><td>${l.needed} ${esc(l.unit)}</td><td>${l.available} ${esc(l.unit)}</td>
+      <td>${l.short > 0 ? `<b style="color:var(--hazardous)">${l.short} ${esc(l.unit)}</b>` : "-"}</td></tr>`).join("") + `</tbody></table></div>`;
+  if (d.unknown.length) html += `<p class="msg warn">Not in the inventory: ${d.unknown.map(esc).join(", ")}.</p>`;
+  html += d.conflicts.map((c) => `<p class="msg bad">Safety: ${esc(c.a_name)} + ${esc(c.b_name)}: ${esc(c.reason)}</p>`).join("");
+  out.innerHTML = html;
+});
+async function loadShelves() {
+  const r = await api("/api/storage-groups");
+  if (!r.ok) return;
+  $("#shelf-out").innerHTML = r.data.shelves.map((s) => `<p class="shelf"><b>Shelf group ${s.shelf}:</b> ${s.chemicals.map((c) => esc(c.name)).join(", ")}</p>`).join("");
+}
+
+(async function init() {
+  const me = await api("/api/me");
+  if (!me.ok) { location.href = "/"; return; }
+  $("#who").textContent = `${me.data.full_name} (${me.data.role === "MANAGER" ? "Lab Manager" : "Lab Attendee"})`;
+  if (me.data.role === "MANAGER") { $("#ready").hidden = false; $("#shelves").hidden = false; addRow(); loadShelves(); }
+  loadCatalog();
+})();
+</script>
+</body>
+</html>
